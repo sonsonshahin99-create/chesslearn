@@ -1,0 +1,44 @@
+[
+ {
+  "theme": "Knight fork",
+  "difficulty": 1,
+  "type": "sequence",
+  "fen": "8/5n2/k7/1p4p1/2P3K1/3R4/1P6/8 b - - 0 1",
+  "solution": [
+   "f7-e5",
+   "g4-g5",
+   "e5-d3"
+  ],
+  "answer": "f7-e5",
+  "hint": "One move attacks two valuable pieces at once. Look for a square that hits both.",
+  "explanation": "Ne5+ forks the king on g4 and the rook on d3. The opponent can only save one of them. After the reply, Nxd3 wins the rook."
+ },
+ {
+  "theme": "Knight fork",
+  "difficulty": 1,
+  "type": "sequence",
+  "fen": "8/8/3Q4/K1n3P1/3P2k1/8/8/8 b - - 0 1",
+  "solution": [
+   "c5-b7",
+   "a5-a6",
+   "b7-d6"
+  ],
+  "answer": "c5-b7",
+  "hint": "One move attacks two valuable pieces at once. Look for a square that hits both.",
+  "explanation": "Nb7+ forks the king on a5 and the queen on d6. The opponent can only save one of them. After the reply, Nxd6 wins the queen."
+ },
+ {
+  "theme": "Knight fork",
+  "difficulty": 1,
+  "type": "sequence",
+  "fen": "K7/8/4N3/7b/1P6/3P4/4k3/8 w - - 0 1",
+  "solution": [
+   "e6-f4",
+   "e2-e3",
+   "f4-h5"
+  ],
+  "answer": "e6-f4",
+  "hint": "One move attacks two valuable pieces at once. Look for a square that hits both.",
+  "explanation": "Nf4+ forks the king on e2 and the bishop on h5. The opponent can only save one of them. After the reply, Nxh5 wins the bishop."
+ }
+]

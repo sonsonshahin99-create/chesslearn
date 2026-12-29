@@ -1,0 +1,1009 @@
+[
+  {
+    "id": "board-and-pieces",
+    "title": "The board and the pieces",
+    "level": "Beginner",
+    "minutes": 10,
+    "summary": "Learn the squares, how each piece moves, and how pieces capture.",
+    "steps": [
+      {
+        "text": "Chess is played on an 8x8 board. The columns are called **files** (a to h) and the rows are called **ranks** (1 to 8). Every square has a name made of its file and rank, for example **e4**. White always starts at the bottom. Each player has 16 pieces: 8 pawns, 2 rooks, 2 knights, 2 bishops, 1 queen and 1 king.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "highlight": [
+          "e4",
+          "d5"
+        ]
+      },
+      {
+        "text": "**The pawn** moves one square forward. From its starting square it may move two squares. Try it: move the pawn from **e2** to **e4**.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "highlight": [
+          "e2"
+        ],
+        "task": {
+          "expect": [
+            "e2-e4"
+          ],
+          "success": "Good first move! Controlling the centre is a key idea you will meet again in the opening lesson.",
+          "hint": "Click the pawn on e2, then click e4."
+        }
+      },
+      {
+        "text": "**The pawn captures diagonally**, one square forward. Capture the black pawn on d5 with your pawn on e4.",
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "highlight": [
+          "d5"
+        ],
+        "task": {
+          "expect": [
+            "e4-d5"
+          ],
+          "success": "Pawns move straight but capture diagonally. This is the only piece that does this.",
+          "hint": "The black pawn is diagonally in front of your pawn."
+        }
+      },
+      {
+        "text": "**The rook** moves any number of squares in a straight line: along a rank or a file. Move the rook from d4 to g4.",
+        "fen": "7k/8/8/8/3R4/8/8/K7 w - - 0 1",
+        "highlight": [
+          "d4"
+        ],
+        "task": {
+          "expect": [
+            "d4-g4"
+          ],
+          "success": "Rooks are powerful on open lines. A rook is worth about 5 pawns.",
+          "hint": "Look at the highlighted squares."
+        }
+      },
+      {
+        "text": "**The bishop** moves any number of squares diagonally. A bishop always stays on the same colour of squares. Move the bishop from d4 to a7.",
+        "fen": "7k/8/8/8/3B4/8/8/K7 w - - 0 1",
+        "highlight": [
+          "d4"
+        ],
+        "task": {
+          "expect": [
+            "d4-a7"
+          ],
+          "success": "Each side has one light-squared and one dark-squared bishop. A bishop is worth about 3 pawns.",
+          "hint": "Look at the highlighted squares."
+        }
+      },
+      {
+        "text": "**The queen** combines the rook and the bishop: any number of squares in a straight line or diagonally. Move the queen from d4 to g1.",
+        "fen": "7k/8/8/8/3Q4/8/8/K7 w - - 0 1",
+        "highlight": [
+          "d4"
+        ],
+        "task": {
+          "expect": [
+            "d4-g1"
+          ],
+          "success": "The queen is the strongest piece, worth about 9 pawns. Do not bring her out too early, though!",
+          "hint": "Look at the highlighted squares."
+        }
+      },
+      {
+        "text": "**The king** moves one square in any direction. It is the most important piece: if it is trapped, you lose. Move the king from d4 to e5.",
+        "fen": "7k/8/8/8/3K4/8/8/8 w - - 0 1",
+        "highlight": [
+          "d4"
+        ],
+        "task": {
+          "expect": [
+            "d4-e5"
+          ],
+          "success": "The king may never move to a square attacked by an enemy piece.",
+          "hint": "Look at the highlighted squares."
+        }
+      },
+      {
+        "text": "**The knight** moves in an L-shape: two squares in one direction and one square sideways. It is the only piece that can jump over other pieces. Move the knight from d4 to f5.",
+        "fen": "7k/8/8/8/3N4/8/8/K7 w - - 0 1",
+        "highlight": [
+          "d4"
+        ],
+        "task": {
+          "expect": [
+            "d4-f5"
+          ],
+          "success": "Knights are strong in the centre of the board, and are also worth about 3 pawns.",
+          "hint": "Look at the highlighted squares."
+        }
+      }
+    ]
+  },
+  {
+    "id": "special-rules",
+    "title": "Special moves and the end of the game",
+    "level": "Beginner",
+    "minutes": 12,
+    "summary": "Castling, en passant, promotion, check, checkmate and stalemate.",
+    "steps": [
+      {
+        "text": "**Castling** moves the king two squares towards a rook and places the rook on the other side of the king. It protects your king and activates the rook. It is only allowed if neither piece has moved, the squares between them are empty, and the king is not in check and does not pass through an attacked square. Castle kingside: move the king from e1 to g1.",
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "highlight": [
+          "e1",
+          "h1"
+        ],
+        "task": {
+          "expect": [
+            "e1-g1"
+          ],
+          "success": "The king went to g1 and the rook jumped to f1. That is castling kingside (written O-O).",
+          "hint": "Move the king two squares to the right."
+        }
+      },
+      {
+        "text": "**En passant** (French for \"in passing\"): when an enemy pawn moves two squares and lands next to your pawn, you may capture it as if it had moved only one square. You must do it immediately. Black just played d7-d5. Capture it en passant: move your pawn from e5 to d6.",
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "highlight": [
+          "e5",
+          "d5",
+          "d6"
+        ],
+        "task": {
+          "expect": [
+            "e5-d6"
+          ],
+          "success": "The black pawn on d5 was removed even though your pawn landed on d6.",
+          "hint": "Move the pawn diagonally to d6."
+        }
+      },
+      {
+        "text": "**Promotion**: a pawn that reaches the last rank must become a queen, rook, bishop or knight (almost always a queen). Move the pawn from e7 to e8 and choose a piece.",
+        "fen": "8/4P1k1/8/8/8/8/8/4K3 w - - 0 1",
+        "highlight": [
+          "e7",
+          "e8"
+        ],
+        "task": {
+          "expect": [
+            "e7-e8"
+          ],
+          "success": "A pawn is a tiny piece with a big future: get it to the end of the board and it becomes a queen!",
+          "hint": "Look at the highlighted squares."
+        }
+      },
+      {
+        "text": "**Check** means the king is attacked. You must get out of check immediately: move the king, block the attack, or capture the attacking piece. Give check by moving the rook from a2 to a8.",
+        "fen": "4k3/8/8/8/8/8/R7/4K3 w - - 0 1",
+        "highlight": [
+          "a2",
+          "a8"
+        ],
+        "task": {
+          "expect": [
+            "a2-a8"
+          ],
+          "success": "Check! Black must respond. Here the king can simply step away.",
+          "hint": "Look at the highlighted squares."
+        }
+      },
+      {
+        "text": "**Checkmate** means the king is in check and has no way out. The game ends and the player who delivered mate wins. The black king is hemmed in by its own pawns. Deliver checkmate with the rook.",
+        "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+        "highlight": [
+          "a1",
+          "a8"
+        ],
+        "task": {
+          "expect": [
+            "a1-a8"
+          ],
+          "success": "Checkmate! This pattern is called a back-rank mate. It is the most common mate for beginners to fall for, so give your king some air by moving a pawn.",
+          "hint": "Move the rook to the eighth rank."
+        }
+      },
+      {
+        "text": "**Stalemate** is the opposite trap: if the player to move is *not* in check but has *no legal move*, the game is a draw. Here Black to move has no legal moves and is not in check. If you are winning, always make sure your opponent still has a move!",
+        "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+        "highlight": [
+          "h8",
+          "f7",
+          "g6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "basic-tactics",
+    "title": "Basic tactics: forks, pins and skewers",
+    "level": "Beginner",
+    "minutes": 12,
+    "summary": "Three patterns that win material.",
+    "steps": [
+      {
+        "text": "A **fork** is one piece attacking two or more enemy pieces at once. Knights are famous for forks. Move the knight from d5 to c7: it attacks the king **and** the rook on a8.",
+        "fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
+        "highlight": [
+          "d5",
+          "c7",
+          "e8",
+          "a8"
+        ],
+        "task": {
+          "expect": [
+            "d5-c7"
+          ],
+          "success": "Check and attack! Black must save the king, and then you capture the rook.",
+          "hint": "Look for a square from which the knight attacks both black pieces."
+        }
+      },
+      {
+        "text": "Even pawns can fork. Push the pawn from d3 to d4: it attacks both rooks and neither of them can capture it.",
+        "fen": "4k3/8/8/2r1r3/8/3P4/8/7K w - - 0 1",
+        "highlight": [
+          "d3",
+          "c5",
+          "e5"
+        ],
+        "task": {
+          "expect": [
+            "d3-d4"
+          ],
+          "success": "Black can only save one rook. Always check what a pawn move attacks!",
+          "hint": "Look at the highlighted squares."
+        }
+      },
+      {
+        "text": "A **pin** attacks a piece that cannot move without exposing a more valuable piece behind it. The black knight on e7 stands in front of its king. Pin it: move the rook from a2 to e2.",
+        "fen": "4k3/4n3/8/8/8/8/R7/4K3 w - - 0 1",
+        "highlight": [
+          "a2",
+          "e2",
+          "e7",
+          "e8"
+        ],
+        "task": {
+          "expect": [
+            "a2-e2"
+          ],
+          "success": "The knight is now pinned to the king and legally cannot move. You can add pressure and win it.",
+          "hint": "Put the rook on the same file as the knight and the king."
+        }
+      },
+      {
+        "text": "A **skewer** is like a pin in reverse: you attack a valuable piece, it must move, and you capture the piece behind it. Give check with the rook on a8.",
+        "fen": "3k2q1/8/8/8/8/8/8/R3K3 w - - 0 1",
+        "highlight": [
+          "a1",
+          "a8",
+          "d8",
+          "g8"
+        ],
+        "task": {
+          "expect": [
+            "a1-a8"
+          ],
+          "success": "The king must leave the eighth rank and then your rook captures the queen!",
+          "hint": "Look at the highlighted squares."
+        }
+      },
+      {
+        "text": "The simplest tactic: before every move, ask **\"Is anything undefended?\"** The black queen on d5 is attacked by your rook and nobody protects it. Take it.",
+        "fen": "4k3/8/8/3q4/8/8/8/3RK3 w - - 0 1",
+        "highlight": [
+          "d5"
+        ],
+        "task": {
+          "expect": [
+            "d1-d5"
+          ],
+          "success": "Free material! Always check your opponent's last move: did it leave something hanging?",
+          "hint": "Look at the highlighted squares."
+        }
+      }
+    ]
+  },
+  {
+    "id": "opening-principles",
+    "title": "Opening principles",
+    "level": "Beginner",
+    "minutes": 10,
+    "summary": "Control the centre, develop your pieces, castle early.",
+    "steps": [
+      {
+        "text": "The opening is the first 8-12 moves. Three golden rules: (1) **control the centre**, (2) **develop your pieces** (knights and bishops first), (3) **castle** to protect your king. Start with a central pawn: play e2-e4.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "highlight": [
+          "e4",
+          "d4",
+          "e5",
+          "d5"
+        ],
+        "task": {
+          "expect": [
+            "e2-e4"
+          ],
+          "success": "Rule 1 done. The pawn controls d5 and f5 and opens lines for the queen and bishop.",
+          "hint": "Look at the highlighted squares."
+        }
+      },
+      {
+        "text": "Black answered with e7-e5. Now **develop a piece**: knights before bishops. Play the knight from g1 to f3: it attacks the black pawn on e5.",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+        "highlight": [
+          "g1",
+          "f3",
+          "e5"
+        ],
+        "task": {
+          "expect": [
+            "g1-f3"
+          ],
+          "success": "Developing with a threat is the best kind of development.",
+          "hint": "Knights belong towards the centre: f3 or c3."
+        }
+      },
+      {
+        "text": "Black defended with Nc6. Develop another piece: bring the bishop from f1 to c4, where it aims at the weak f7 square.",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+        "highlight": [
+          "f1",
+          "c4",
+          "f7"
+        ],
+        "task": {
+          "expect": [
+            "f1-c4"
+          ],
+          "success": "This is the Italian Game, one of the oldest openings still played today.",
+          "hint": "The bishop needs an open diagonal."
+        }
+      },
+      {
+        "text": "Black developed a bishop too. Now **castle** to put the king in safety and connect the rooks: move the king from e1 to g1.",
+        "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+        "highlight": [
+          "e1",
+          "g1"
+        ],
+        "task": {
+          "expect": [
+            "e1-g1"
+          ],
+          "success": "All three rules are complete. Your pieces are ready for the middle game.",
+          "hint": "Look at the highlighted squares."
+        }
+      },
+      {
+        "text": "A few more things to **avoid** in the opening: moving the same piece twice without a reason, bringing the queen out early (it will be chased), making too many pawn moves, and grabbing pawns while falling behind in development. Play simple, sound moves and look at every opponent move for threats.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      }
+    ]
+  },
+  {
+    "id": "basic-checkmates",
+    "title": "Basic checkmates",
+    "level": "Intermediate",
+    "minutes": 12,
+    "summary": "Mate with queen and king, rook and king, and the back-rank pattern.",
+    "steps": [
+      {
+        "text": "When you are ahead in material you must convert the advantage into checkmate. The simplest case: king and queen versus king. The white king guards the squares next to the black king. Mate in one: move the queen from a1 to a8 (g7 also works).",
+        "fen": "7k/8/6K1/8/8/8/8/Q7 w - - 0 1",
+        "highlight": [
+          "a1",
+          "a8",
+          "g7"
+        ],
+        "task": {
+          "expect": [
+            "a1-a8",
+            "a1-g7"
+          ],
+          "success": "Checkmate! The king protects the queen and every escape square is covered.",
+          "hint": "The queen must give check without being captured."
+        }
+      },
+      {
+        "text": "King and rook versus king: the rook cuts off the king along a rank and your own king walks up to help. Here the black king is stuck on the edge. First bring the king closer: play Kg6.",
+        "fen": "7k/8/5K2/8/8/8/8/R7 w - - 0 1",
+        "highlight": [
+          "f6",
+          "g6"
+        ],
+        "task": {
+          "expect": [
+            "f6-g6",
+            "f6-f7"
+          ],
+          "success": "The black king can only go to g8.",
+          "hint": "Move the white king next to the black king, but not adjacent."
+        }
+      },
+      {
+        "text": "Now the final blow. The black king went to g8. Deliver checkmate with the rook.",
+        "fen": "6k1/8/6K1/8/8/8/8/R7 w - - 0 1",
+        "highlight": [
+          "a1",
+          "a8"
+        ],
+        "task": {
+          "expect": [
+            "a1-a8"
+          ],
+          "success": "Checkmate! This pattern is the key to the rook endgame: use the king and the rook together.",
+          "hint": "Look at the highlighted squares."
+        }
+      },
+      {
+        "text": "The **back-rank mate** appears in games at every level. The black king is blocked by its own pawns on f7, g7 and h7. Give checkmate with the rook.",
+        "fen": "3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+        "highlight": [
+          "d1",
+          "d8"
+        ],
+        "task": {
+          "expect": [
+            "d1-d8"
+          ],
+          "success": "Rxd8# - mate! To avoid this yourself, make a luft: move one of the pawns in front of your king (h3 or h6) so the king has an escape square.",
+          "hint": "Look at the highlighted squares."
+        }
+      },
+      {
+        "text": "You have learned the pieces, the rules, tactics, openings and basic mates. Practise in the **Puzzles** section, then challenge the computer in **Play**. Good luck!",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      }
+    ]
+  },
+  {
+    "id": "piece-values",
+    "title": "Piece values and good trades",
+    "level": "Beginner",
+    "minutes": 10,
+    "summary": "What each piece is worth, and how to decide whether a trade helps you.",
+    "steps": [
+      {
+        "text": "Every piece has an approximate value in **pawns**: pawn = 1, knight = 3, bishop = 3, rook = 5, queen = 9. The king cannot be traded, because losing it loses the game. These numbers are a guide, not a law, but they tell you whether a trade is good. Giving up less than you win is a good trade.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "highlight": [
+          "a1",
+          "b1",
+          "c1",
+          "d1"
+        ]
+      },
+      {
+        "text": "Capture the biggest prize with the smallest piece. Black's queen (9) stands on d5, and your pawn (1) attacks it. Take it with the pawn.",
+        "fen": "4k3/8/8/3q4/4P3/8/8/4K3 w - - 0 1",
+        "highlight": [
+          "e4",
+          "d5"
+        ],
+        "task": {
+          "expect": [
+            "e4-d5"
+          ],
+          "success": "A pawn took a queen: you won 8 points of material.",
+          "hint": "Capture diagonally with the pawn on e4."
+        }
+      },
+      {
+        "text": "Before you capture, ask: **is the piece protected?** Here the pawn on d5 is protected by the pawn on c6, so Qxd5 would lose your queen (9) for a pawn (1). The black knight on g5 is **undefended**. Take that one instead.",
+        "fen": "4k3/8/2p5/3p2n1/8/8/3Q4/4K3 w - - 0 1",
+        "highlight": [
+          "d2",
+          "g5",
+          "d5"
+        ],
+        "task": {
+          "expect": [
+            "d2-g5"
+          ],
+          "success": "The knight was free, and it gave check as well.",
+          "hint": "Move the queen diagonally from d2 to g5."
+        }
+      },
+      {
+        "text": "**Winning the exchange** means winning a rook (5) for a bishop or knight (3). The black rook on d5 is protected by the pawn on e6, but that is fine: take it with your bishop. You give 3 and win 5.",
+        "fen": "4k3/8/4p3/3r4/8/1B6/8/4K3 w - - 0 1",
+        "highlight": [
+          "b3",
+          "d5",
+          "e6"
+        ],
+        "task": {
+          "expect": [
+            "b3-d5"
+          ],
+          "success": "Bxd5 exd5: you traded a bishop (3) for a rook (5), a gain of 2 points.",
+          "hint": "The bishop on b3 sees d5 along the diagonal."
+        }
+      },
+      {
+        "text": "Material is only a means to an end. The best trade of all is **checkmate**, which is worth the whole game. Black's king is stuck behind its own pawns. Finish it with the rook.",
+        "fen": "6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1",
+        "highlight": [
+          "a1",
+          "a8"
+        ],
+        "task": {
+          "expect": [
+            "a1-a8"
+          ],
+          "success": "Checkmate! The back rank is covered by Black's own pawns.",
+          "hint": "Move the rook to the eighth rank."
+        }
+      }
+    ]
+  },
+  {
+    "id": "attack-defend",
+    "title": "Attacking and defending pieces",
+    "level": "Beginner",
+    "minutes": 12,
+    "summary": "Counting attackers and defenders, and not leaving pieces hanging.",
+    "steps": [
+      {
+        "text": "A piece is **attacked** when an enemy piece could capture it, and **defended** (protected) when you could recapture. A piece that is attacked and not defended is **hanging**. Each move, check both your pieces and your opponent's for hanging pieces. Black's pawn on e5 is attacked by your knight and defended by nothing. Capture it.",
+        "fen": "4k3/8/8/4p3/8/5N2/8/4K3 w - - 0 1",
+        "highlight": [
+          "f3",
+          "e5"
+        ],
+        "task": {
+          "expect": [
+            "f3-e5"
+          ],
+          "success": "A free pawn. Always look for undefended pieces.",
+          "hint": "The knight on f3 jumps to e5."
+        }
+      },
+      {
+        "text": "Your knight on e4 is attacked by the bishop on b7 and nothing protects it. You can **defend it with a pawn**: push the pawn from d2 to d3, so that after Bxe4 you recapture with dxe4.",
+        "fen": "6k1/1b6/8/8/4N3/8/3P4/4K3 w - - 0 1",
+        "highlight": [
+          "b7",
+          "e4",
+          "d3"
+        ],
+        "task": {
+          "expect": [
+            "d2-d3"
+          ],
+          "success": "Now Bxe4 dxe4 is just an even trade of a bishop for a knight.",
+          "hint": "Move the d-pawn one square forward."
+        }
+      },
+      {
+        "text": "You can also **attack with a less valuable piece**, which forces the enemy to move. Black's rook on d5 is in the middle of the board. Attack it with a pawn.",
+        "fen": "4k3/8/8/3r4/8/8/4P3/4K3 w - - 0 1",
+        "highlight": [
+          "e2",
+          "e4",
+          "d5"
+        ],
+        "task": {
+          "expect": [
+            "e2-e4"
+          ],
+          "success": "The pawn attacks the rook. The rook is worth much more, so it has to run away.",
+          "hint": "Advance the e-pawn two squares."
+        }
+      },
+      {
+        "text": "When a square is attacked more times than it is defended, you win material by capturing. Here Black's e5 pawn is defended once (by the pawn on f6), and you attack it twice (pawn on d4, knight on f3). Start with the pawn: dxe5 fxe5 Nxe5 wins a pawn.",
+        "fen": "4k3/8/5p2/4p3/3P4/5N2/8/4K3 w - - 0 1",
+        "highlight": [
+          "d4",
+          "f3",
+          "e5",
+          "f6"
+        ],
+        "task": {
+          "expect": [
+            "d4-e5"
+          ],
+          "success": "Right. Capture with the least valuable attacker first.",
+          "hint": "Capture with the pawn from d4."
+        }
+      },
+      {
+        "text": "Summary: before every move, ask three questions. **What does my opponent threaten? Is any of my pieces hanging? Can I capture something that is not defended?** Most beginner games are decided by hanging pieces.",
+        "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+        "highlight": []
+      }
+    ]
+  },
+  {
+    "id": "advanced-tactics",
+    "title": "Discovered attacks and removing the defender",
+    "level": "Intermediate",
+    "minutes": 15,
+    "summary": "Three tactical ideas that win material: discovered attack, double check, removing the defender.",
+    "steps": [
+      {
+        "text": "A **discovered attack** happens when you move one piece and uncover an attack by another piece behind it. The moved piece can make its own threat at the same time, so the opponent cannot answer both. Here the white bishop on e4 stands in front of the rook on e1. Move the bishop to a square where it attacks the queen on a4: the rook gives check and then you take the queen.",
+        "fen": "4k3/8/8/8/q3B3/8/8/4RK2 w - - 0 1",
+        "highlight": [
+          "e4",
+          "e1",
+          "a4",
+          "c2"
+        ],
+        "task": {
+          "expect": [
+            "e4-c2",
+            "e4-c6"
+          ],
+          "success": "The bishop uncovered check from the rook and attacks the queen. Black must answer the check, then you capture the queen.",
+          "hint": "Retreat the bishop to c2: from there it attacks the queen along the diagonal."
+        }
+      },
+      {
+        "text": "A **double check** is a check from two pieces at once. Blocking or capturing cannot stop two checks, so the king must move. Your knight on e4 stands in front of the rook. Jump to d6: knight and rook both give check, and the knight also attacks the queen on b7.",
+        "fen": "4k3/1q6/8/8/4N3/8/8/4R1K1 w - - 0 1",
+        "highlight": [
+          "e4",
+          "d6",
+          "e1",
+          "b7"
+        ],
+        "task": {
+          "expect": [
+            "e4-d6"
+          ],
+          "success": "Double check! The king moved and Nxb7 wins the queen.",
+          "hint": "The knight goes from e4 to d6."
+        }
+      },
+      {
+        "text": "**Removing the defender**: if a piece is protected, capture or chase away the piece that protects it. Black's rook on d8 is attacked by your rook but protected by the knight on f7, so Rxd8 Nxd8 only trades. Instead, capture the defender with check: after Bxf7+ Kxf7, the rook on d8 has lost its protector and Rxd8 wins it.",
+        "fen": "3r2k1/5npp/8/7B/8/8/5PPP/3R2K1 w - - 0 1",
+        "highlight": [
+          "d1",
+          "d8",
+          "f7",
+          "h5"
+        ],
+        "task": {
+          "expect": [
+            "h5-f7"
+          ],
+          "success": "Bxf7+ removed the defender. After Kxf7 you play Rxd8 and win a whole rook.",
+          "hint": "The bishop on h5 captures the knight on f7."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pawns-endgames",
+    "title": "Pawn structure and endgame basics",
+    "level": "Intermediate",
+    "minutes": 12,
+    "summary": "Doubled, isolated and passed pawns, the active king and the rook behind the pawn.",
+    "steps": [
+      {
+        "text": "Pawns cannot move backwards, so their structure decides the character of the game. A **doubled pawn** (two on one file), an **isolated pawn** (no friendly pawn on a neighbouring file) and a **backward pawn** are usually weaknesses. A **passed pawn** has no enemy pawn in front of it or on the neighbouring files, and is a strength. White has doubled c-pawns and an isolated h-pawn here.",
+        "fen": "4k3/pp3p2/8/8/8/2P5/PPP4P/4K3 w - - 0 1",
+        "highlight": [
+          "c2",
+          "c3",
+          "h2"
+        ]
+      },
+      {
+        "text": "A passed pawn wants to run. White's d5 pawn is passed and the black king is far away. Push it.",
+        "fen": "8/8/8/3P4/8/8/6k1/4K3 w - - 0 1",
+        "highlight": [
+          "d5",
+          "d6"
+        ],
+        "task": {
+          "expect": [
+            "d5-d6"
+          ],
+          "success": "Passed pawns must be pushed, because they tie down the enemy king.",
+          "hint": "Move the pawn one square forward."
+        }
+      },
+      {
+        "text": "In the endgame the king stops hiding and becomes a fighter. With few pieces left there is no danger of mate, so **bring your king to the centre**. Move the king from f2 towards the pawns.",
+        "fen": "8/pp3k2/8/8/8/8/PP3K2/8 w - - 0 1",
+        "highlight": [
+          "f2",
+          "e3"
+        ],
+        "task": {
+          "expect": [
+            "f2-e3"
+          ],
+          "success": "The king is active now and heads for the black pawns.",
+          "hint": "Step diagonally forward and to the left."
+        }
+      },
+      {
+        "text": "**Rooks belong behind passed pawns**, yours or your opponent's. From behind, the rook supports the pawn all the way to promotion. Put the rook behind the e5 pawn.",
+        "fen": "8/6k1/8/4P3/8/8/8/R5K1 w - - 0 1",
+        "highlight": [
+          "a1",
+          "e1",
+          "e5"
+        ],
+        "task": {
+          "expect": [
+            "a1-e1"
+          ],
+          "success": "Rook behind the passed pawn: the classic set-up.",
+          "hint": "Move the rook along the first rank to the e-file."
+        }
+      }
+    ]
+  },
+  {
+    "id": "king-pawn-endings",
+    "title": "King and pawn endings: key squares",
+    "level": "Intermediate",
+    "minutes": 15,
+    "summary": "How to win (or hold) king and pawn against king, with the exact answers checked by a solver.",
+    "steps": [
+      {
+        "text": "King and pawn against king is the foundation of all endgames. The pawn alone cannot win: it needs its king in front. The **key squares** are the squares where your king, once there, wins by force. For a pawn on e4 they are d6, e6 and f6. Take one with your king.",
+        "fen": "4k3/8/8/3K4/4P3/8/8/8 w - - 0 1",
+        "highlight": [
+          "d6",
+          "e6",
+          "f6",
+          "e4"
+        ],
+        "task": {
+          "expect": [
+            "d5-d6",
+            "d5-e6"
+          ],
+          "success": "You reached a key square. From here White wins whatever Black does.",
+          "hint": "Move the king up one rank, to d6 or e6."
+        }
+      },
+      {
+        "text": "**Opposition**: the kings face each other with one square between them, and the side that does *not* have to move holds the opposition. With the king in front of the pawn on the sixth rank you win even against the best defence. White to move: step aside to keep control, and the pawn will go forward.",
+        "fen": "3k4/8/3K4/3P4/8/8/8/8 w - - 0 1",
+        "highlight": [
+          "d6",
+          "d8",
+          "d5"
+        ],
+        "task": {
+          "expect": [
+            "d6-e6",
+            "d6-c6"
+          ],
+          "success": "Correct. Retreating or going to e5 or c5 would only draw.",
+          "hint": "Move the king sideways, to e6 or c6."
+        }
+      },
+      {
+        "text": "**Do not rush the pawn.** White wins this ending only by bringing the king first. The natural e5 lets the black king catch up and draws. Instead, bring the king towards the pawn.",
+        "fen": "8/8/k7/8/4P3/8/8/4K3 w - - 0 1",
+        "highlight": [
+          "e1",
+          "e2",
+          "e4"
+        ],
+        "task": {
+          "expect": [
+            "e1-d2",
+            "e1-e2",
+            "e1-f2"
+          ],
+          "success": "Right: the king walks up behind the pawn and helps it forward.",
+          "hint": "Move the king up one rank. Not the pawn!"
+        }
+      },
+      {
+        "text": "With the king in the **wrong place** there is nothing to do. Black's king is on the key square in front of the pawn here, and White cannot make progress. When you are defending, put your king in front of the pawn. The position is a draw whatever White tries.",
+        "fen": "8/8/8/4k3/8/4K3/4P3/8 w - - 0 1",
+        "highlight": [
+          "e5",
+          "e3",
+          "e2"
+        ]
+      },
+      {
+        "text": "A pawn on the edge (a **rook pawn**) is special: the defender only has to reach the corner. With Black's king on a8 this position is a draw even though White is a pawn up, because the king has no path to the key squares.",
+        "fen": "k7/8/1K6/P7/8/8/8/8 w - - 0 1",
+        "highlight": [
+          "a8",
+          "a5",
+          "b6"
+        ]
+      },
+      {
+        "text": "Finally, the **rule of the square**: draw a square from the pawn to its promotion square. If the enemy king can step inside the square, it catches the pawn. Here the black king on g7 is inside the square of the e4 pawn, and the pawn alone cannot win.",
+        "fen": "8/6k1/8/8/4P3/8/8/K7 w - - 0 1",
+        "highlight": [
+          "e4",
+          "e8",
+          "g7"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "opening-traps",
+    "title": "Opening traps (and how to avoid them)",
+    "level": "Intermediate",
+    "minutes": 12,
+    "summary": "Fool's mate, Scholar's mate, Legal's mate and the Elephant trap: learn to play them and to avoid them.",
+    "steps": [
+      {
+        "text": "The fastest checkmate in chess is the **Fool's Mate**. White has played f3 and g4, opening the diagonal to the king. Black to move: deliver mate.",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2",
+        "highlight": [
+          "d8",
+          "h4"
+        ],
+        "task": {
+          "expect": [
+            "d8-h4"
+          ],
+          "success": "Qh4# is checkmate in two moves. Never open the king's diagonal for no reason.",
+          "hint": "The queen goes from d8 to h4."
+        }
+      },
+      {
+        "text": "**Scholar's Mate** is the white attack with Qh5 and Bc4 against f7. If Black does not defend, Qxf7# wins. Here Black blundered with Nf6 and White to move can finish the game.",
+        "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+        "highlight": [
+          "h5",
+          "f7",
+          "c4"
+        ],
+        "task": {
+          "expect": [
+            "h5-f7"
+          ],
+          "success": "Qxf7# is mate: the bishop on c4 supports the queen.",
+          "hint": "Capture on f7 with the queen."
+        }
+      },
+      {
+        "text": "To defend against the Scholar's Mate, answer Qh5 with **Nf6**, which attacks the queen and guards f7 indirectly. Black to move: play it.",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+        "highlight": [
+          "g8",
+          "f6",
+          "h5"
+        ],
+        "task": {
+          "expect": [
+            "g8-f6"
+          ],
+          "success": "Now the queen must move, and White has lost time.",
+          "hint": "Develop the knight from g8 to f6."
+        }
+      },
+      {
+        "text": "**Legal's mate** is a trap with a queen sacrifice. Black's bishop pins the knight on f3, and White (to move) ignores it: Nxe5! If Black takes the queen, Bxf7+ and Nd5 checkmate follow. Play the knight capture.",
+        "fen": "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+        "highlight": [
+          "f3",
+          "e5",
+          "g4",
+          "d1"
+        ],
+        "task": {
+          "expect": [
+            "f3-e5"
+          ],
+          "success": "Nxe5! The queen is bait: Bxd1 is answered by Bxf7+ Ke7 Nd5#.",
+          "hint": "Take the pawn on e5 with the knight."
+        }
+      },
+      {
+        "text": "Black took the queen. Now continue the combination with the bishop check.",
+        "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6",
+        "highlight": [
+          "c4",
+          "f7",
+          "e8"
+        ],
+        "task": {
+          "expect": [
+            "c4-f7"
+          ],
+          "success": "Bxf7+ and the black king must go to e7, where Nd5 is checkmate.",
+          "hint": "The bishop captures on f7 with check."
+        }
+      },
+      {
+        "text": "The **Elephant Trap**: after 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.cxd5 exd5, White may grab the d5 pawn with 6.Nxd5?. Black replies Nxd5! (knight takes knight), and if 7.Bxd8, then Bb4+ followed by Kxd8 wins a piece. Play the first black move.",
+        "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+        "highlight": [
+          "f6",
+          "d5"
+        ],
+        "task": {
+          "expect": [
+            "f6-d5"
+          ],
+          "success": "Nxd5! The bishop on g5 now pins nothing, and the trap is set.",
+          "hint": "Capture on d5 with the knight from f6."
+        }
+      }
+    ]
+  },
+  {
+    "id": "middlegame-plans",
+    "title": "Middlegame plans and a review",
+    "level": "Intermediate",
+    "minutes": 12,
+    "summary": "How to choose a plan: safety, open files, tactics first, and a checklist you can use in every game.",
+    "steps": [
+      {
+        "text": "A good plan answers four questions in order. **1. Is my king safe?** **2. Are all my pieces active?** **3. Is there a tactic (mine or my opponent's)?** **4. Where is the weakness I can attack?** Here White has developed the pieces. The first priority is king safety: castle.",
+        "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+        "highlight": [
+          "e1",
+          "g1",
+          "h1"
+        ],
+        "task": {
+          "expect": [
+            "e1-g1"
+          ],
+          "success": "The king is safe and the rook is ready to join the game.",
+          "hint": "Castle kingside: move the king two squares."
+        }
+      },
+      {
+        "text": "Rooks love **open files** (files with no pawns). The e-file is open here. Place the rook there: it gives check as well.",
+        "fen": "4k3/pp3ppp/8/8/8/8/PP3PPP/R5K1 w - - 0 1",
+        "highlight": [
+          "a1",
+          "e1",
+          "e8"
+        ],
+        "task": {
+          "expect": [
+            "a1-e1"
+          ],
+          "success": "The rook controls the only open file and drives the king back.",
+          "hint": "Move the rook along the first rank to e1."
+        }
+      },
+      {
+        "text": "**Look for tactics before you plan.** A knight fork can win material in one move. Black's king on e8 and rook on a8 are both on squares a knight can attack from c7. Play it.",
+        "fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
+        "highlight": [
+          "d5",
+          "c7",
+          "e8",
+          "a8"
+        ],
+        "task": {
+          "expect": [
+            "d5-c7"
+          ],
+          "success": "Nc7+ forks the king and the rook. The king must move and Nxa8 wins the rook.",
+          "hint": "The knight jumps from d5 to c7 with check."
+        }
+      },
+      {
+        "text": "When you are ahead in material, **trade pieces** (not pawns): every trade makes the extra material count for more. White has an extra rook (two rooks against one). Trade a pair of rooks.",
+        "fen": "3r2k1/5ppp/8/8/8/8/5PPP/3RR1K1 w - - 0 1",
+        "highlight": [
+          "d1",
+          "d8"
+        ],
+        "task": {
+          "expect": [
+            "d1-d8"
+          ],
+          "success": "Rxd8+ Rxd8 leaves White a rook up with fewer pieces to worry about. Every trade brings the win closer.",
+          "hint": "Capture the rook on d8."
+        }
+      },
+      {
+        "text": "Review checklist for every move: **king safety, piece activity, hanging pieces, the opponent's last move, then your plan.** You now know the rules, the basic tactics, the basic mates, the endgames and the traps. Time to play against the computer and test it.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "highlight": []
+      }
+    ]
+  }
+]

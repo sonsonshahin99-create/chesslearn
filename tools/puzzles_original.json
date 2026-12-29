@@ -1,0 +1,189 @@
+[
+  {
+    "id": "p01",
+    "title": "Back-rank mate",
+    "theme": "Back-rank mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+    "hint": "The black king is shut in by its own pawns.",
+    "explanation": "Ra8# - the pawns on f7, g7 and h7 take away every flight square."
+  },
+  {
+    "id": "p02",
+    "title": "Scholar's mate",
+    "theme": "Mate in one",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1",
+    "hint": "Look at the weakest black square.",
+    "explanation": "Qxf7# - the queen is protected by the bishop on c4 and the king has no escape."
+  },
+  {
+    "id": "p03",
+    "title": "Smothered mate",
+    "theme": "Smothered mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",
+    "hint": "A knight can give mate when the king is surrounded by its own pieces.",
+    "explanation": "Nf7# - the king is smothered by its own rook and pawns."
+  },
+  {
+    "id": "p04",
+    "title": "Fool's mate",
+    "theme": "Mate in one",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2",
+    "hint": "White weakened the king's diagonal. You play Black.",
+    "explanation": "Qh4# - the fastest possible checkmate in chess. Never play f3 and g4 on the first moves!"
+  },
+  {
+    "id": "p05",
+    "title": "Rook takes and mates",
+    "theme": "Back-rank mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+    "hint": "Captures can give checkmate too.",
+    "explanation": "Rxd8# - after the capture the king is still trapped on the back rank."
+  },
+  {
+    "id": "p06",
+    "title": "Queen and rook",
+    "theme": "Back-rank mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "7k/6pp/8/8/8/8/6PP/Q3R1K1 w - - 0 1",
+    "hint": "Two pieces can get to the eighth rank.",
+    "explanation": "Qa8# or Re8# - both are mate because the pawns block the king's escape."
+  },
+  {
+    "id": "p07",
+    "title": "Queen next to the king",
+    "theme": "Mate in one",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "8/8/8/8/8/5k2/4q3/7K b - - 0 1",
+    "hint": "Put the queen where your king protects her. You play Black.",
+    "explanation": "Qg2# - the queen is guarded by the black king and White cannot capture or escape."
+  },
+  {
+    "id": "p08",
+    "title": "Lone rook finisher",
+    "theme": "Rook mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "k7/8/1K6/8/8/8/8/7R w - - 0 1",
+    "hint": "The white king already covers a7 and b7.",
+    "explanation": "Rh8# - the rook controls the whole eighth rank."
+  },
+  {
+    "id": "p09",
+    "title": "Queen on the open file",
+    "theme": "Back-rank mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "6k1/5ppp/8/8/8/8/1Q3PPP/6K1 w - - 0 1",
+    "hint": "Use the open b-file.",
+    "explanation": "Qb8# - another back-rank pattern, this time with the queen."
+  },
+  {
+    "id": "p10",
+    "title": "Walk the king up",
+    "theme": "Rook and king",
+    "difficulty": 2,
+    "type": "mate",
+    "mate_in": 2,
+    "fen": "7k/8/5K2/8/8/8/8/R7 w - - 0 1",
+    "hint": "Bring the king closer first. Both Kg6 and Kf7 work.",
+    "explanation": "Kg6! forces Kg8 and then Ra8#. The king and the rook work together."
+  },
+  {
+    "id": "p11",
+    "title": "Rook roller",
+    "theme": "Ladder mate",
+    "difficulty": 2,
+    "type": "mate",
+    "mate_in": 2,
+    "fen": "7k/8/8/8/8/8/1R6/R5K1 w - - 0 1",
+    "hint": "Cut off the king along the seventh rank first.",
+    "explanation": "Rb7! forces the king to g8 and Ra8# finishes. This is the \"ladder\" method with two rooks."
+  },
+  {
+    "id": "p12",
+    "title": "Knight takes with a threat",
+    "theme": "Combination",
+    "difficulty": 3,
+    "type": "mate",
+    "mate_in": 2,
+    "fen": "r2qkb1r/pp2nppp/3p4/2pNN1B1/2BnP3/3P4/PPP2PPP/R2bK2R w KQkq - 1 1",
+    "hint": "Start with a check from the knight.",
+    "explanation": "Nf6+! gxf6 (forced) and Bxf7# finishes. A beautiful mate with the knights and bishops."
+  },
+  {
+    "id": "p13",
+    "title": "Fork the king and rook",
+    "theme": "Knight fork",
+    "difficulty": 1,
+    "type": "move",
+    "answer": "d5-c7",
+    "fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
+    "hint": "One move attacks the king and a rook.",
+    "explanation": "Nc7+ is a royal fork: after the king moves, Nxa8 wins a rook."
+  },
+  {
+    "id": "p14",
+    "title": "Pawn fork",
+    "theme": "Pawn fork",
+    "difficulty": 1,
+    "type": "move",
+    "answer": "d3-d4",
+    "fen": "4k3/8/8/2r1r3/8/3P4/8/7K w - - 0 1",
+    "hint": "A tiny piece can attack two big ones.",
+    "explanation": "d4 attacks both rooks. Black can only save one, so you win the exchange."
+  },
+  {
+    "id": "p15",
+    "title": "Skewer the queen",
+    "theme": "Skewer",
+    "difficulty": 2,
+    "type": "move",
+    "answer": "a1-a8",
+    "fen": "3k2q1/8/8/8/8/8/8/R3K3 w - - 0 1",
+    "hint": "Give check along the eighth rank.",
+    "explanation": "Ra8+ skewers: the king must move and Rxg8 wins the queen."
+  },
+  {
+    "id": "p16",
+    "title": "Free queen",
+    "theme": "Hanging piece",
+    "difficulty": 1,
+    "type": "move",
+    "answer": "d1-d5",
+    "fen": "4k3/8/8/3q4/8/8/8/3RK3 w - - 0 1",
+    "hint": "Is anything undefended?",
+    "explanation": "The queen on d5 hangs: Rxd5 wins it for free."
+  },
+  {
+    "id": "p17",
+    "title": "Pin the knight",
+    "theme": "Pin",
+    "difficulty": 2,
+    "type": "move",
+    "answer": "a2-e2",
+    "fen": "4k3/4n3/8/8/8/8/R7/4K3 w - - 0 1",
+    "hint": "Line up the rook with the knight and the king.",
+    "explanation": "Re2 pins the knight to its king; it cannot legally move."
+  }
+]

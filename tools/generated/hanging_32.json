@@ -1,0 +1,26 @@
+[
+ {
+  "theme": "Hanging piece",
+  "difficulty": 1,
+  "type": "sequence",
+  "fen": "8/R2n4/8/8/3p4/4r3/7k/K7 w - - 0 1",
+  "solution": [
+   "a7-d7"
+  ],
+  "answer": "a7-d7",
+  "hint": "Before every move ask: is anything undefended? Check which pieces are protected.",
+  "explanation": "Rxd7 wins a knight for free: nothing protects it, while the other target is protected."
+ },
+ {
+  "theme": "Hanging piece",
+  "difficulty": 1,
+  "type": "sequence",
+  "fen": "K1k5/8/8/1p5P/n7/5r2/2P2Q2/8 w - - 0 1",
+  "solution": [
+   "f2-f3"
+  ],
+  "answer": "f2-f3",
+  "hint": "Before every move ask: is anything undefended? Check which pieces are protected.",
+  "explanation": "Qxf3 wins a rook for free: nothing protects it, while the other target is protected."
+ }
+]

@@ -1,0 +1,101 @@
+[
+ {
+  "theme": "Back-rank mate",
+  "difficulty": 1,
+  "type": "mate",
+  "mate_in": 1,
+  "fen": "8/8/8/8/n5r1/8/3PPP1k/4K3 b - - 0 1",
+  "hint": "The king is shut in by its own pawns. Use the back rank.",
+  "explanation": "Rg1# is checkmate: the king is attacked and every escape square is covered or blocked."
+ },
+ {
+  "theme": "Queen mate",
+  "difficulty": 1,
+  "type": "mate",
+  "mate_in": 1,
+  "fen": "5K2/8/k1N5/pp6/P7/4Q3/8/8 w - - 0 1",
+  "hint": "Look for a check where the king has no escape square and nothing can capture or block.",
+  "explanation": "Qa7# is checkmate: the king is attacked and every escape square is covered or blocked."
+ },
+ {
+  "theme": "Back-rank mate",
+  "difficulty": 1,
+  "type": "mate",
+  "mate_in": 1,
+  "fen": "8/8/6b1/2q4k/8/8/5PPP/6K1 b - - 0 1",
+  "hint": "The king is shut in by its own pawns. Use the back rank.",
+  "explanation": "Qc1# is checkmate: the king is attacked and every escape square is covered or blocked."
+ },
+ {
+  "theme": "Back-rank mate",
+  "difficulty": 1,
+  "type": "mate",
+  "mate_in": 1,
+  "fen": "7k/6pp/8/8/8/1Q4P1/4K3/2N5 w - - 0 1",
+  "hint": "The king is shut in by its own pawns. Use the back rank.",
+  "explanation": "Qb8# is checkmate: the king is attacked and every escape square is covered or blocked."
+ },
+ {
+  "theme": "Back-rank mate",
+  "difficulty": 1,
+  "type": "mate",
+  "mate_in": 1,
+  "fen": "3k2K1/6N1/3Pn3/1Q6/8/8/8/8 w - - 0 1",
+  "hint": "The king is shut in by its own pawns. Use the back rank.",
+  "explanation": "Qe8# is checkmate: the king is attacked and every escape square is covered or blocked."
+ },
+ {
+  "theme": "Back-rank mate",
+  "difficulty": 1,
+  "type": "mate",
+  "mate_in": 1,
+  "fen": "8/8/5kn1/8/8/8/2PPP2r/3K4 b - - 0 1",
+  "hint": "The king is shut in by its own pawns. Use the back rank.",
+  "explanation": "Rh1# is checkmate: the king is attacked and every escape square is covered or blocked."
+ },
+ {
+  "theme": "Back-rank mate",
+  "difficulty": 1,
+  "type": "mate",
+  "mate_in": 1,
+  "fen": "q7/8/8/2p5/8/8/2PPP1k1/3K2n1 b - - 0 1",
+  "hint": "The king is shut in by its own pawns. Use the back rank.",
+  "explanation": "Qa1# is checkmate: the king is attacked and every escape square is covered or blocked."
+ },
+ {
+  "theme": "Back-rank mate",
+  "difficulty": 1,
+  "type": "mate",
+  "mate_in": 1,
+  "fen": "7k/1R4pp/1R2P3/K7/8/8/8/8 w - - 0 1",
+  "hint": "The king is shut in by its own pawns. Use the back rank.",
+  "explanation": "Rb8# is checkmate: the king is attacked and every escape square is covered or blocked."
+ },
+ {
+  "theme": "Back-rank mate",
+  "difficulty": 1,
+  "type": "mate",
+  "mate_in": 1,
+  "fen": "3k4/2ppp2K/8/8/6Q1/3N4/8/8 w - - 0 1",
+  "hint": "The king is shut in by its own pawns. Use the back rank.",
+  "explanation": "Qg8# is checkmate: the king is attacked and every escape square is covered or blocked."
+ },
+ {
+  "theme": "Back-rank mate",
+  "difficulty": 1,
+  "type": "mate",
+  "mate_in": 1,
+  "fen": "6k1/5ppp/6P1/7B/2R5/1K6/8/8 w - - 0 1",
+  "hint": "The king is shut in by its own pawns. Use the back rank.",
+  "explanation": "Rc8# is checkmate: the king is attacked and every escape square is covered or blocked."
+ },
+ {
+  "theme": "Back-rank mate",
+  "difficulty": 1,
+  "type": "mate",
+  "mate_in": 1,
+  "fen": "4q3/2p5/8/6k1/8/8/6PP/7K b - - 0 1",
+  "hint": "The king is shut in by its own pawns. Use the back rank.",
+  "explanation": "Qe1# is checkmate: the king is attacked and every escape square is covered or blocked."
+ }
+]

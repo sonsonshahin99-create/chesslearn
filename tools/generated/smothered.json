@@ -1,0 +1,20 @@
+[
+ {
+  "theme": "Smothered mate",
+  "difficulty": 1,
+  "type": "mate",
+  "mate_in": 1,
+  "fen": "kr6/pp6/7K/PN6/8/5R2/8/8 w - - 0 1",
+  "hint": "A knight can mate when the king has no free squares.",
+  "explanation": "Nc7# is checkmate: the king is attacked and every escape square is covered or blocked."
+ },
+ {
+  "theme": "Smothered mate",
+  "difficulty": 1,
+  "type": "mate",
+  "mate_in": 1,
+  "fen": "8/8/8/3k4/1n6/6p1/PP1q4/KR6 b - - 0 1",
+  "hint": "A knight can mate when the king has no free squares.",
+  "explanation": "Nc2# is checkmate: the king is attacked and every escape square is covered or blocked."
+ }
+]

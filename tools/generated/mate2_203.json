@@ -1,0 +1,56 @@
+[
+ {
+  "theme": "Ladder mate",
+  "difficulty": 2,
+  "type": "mate",
+  "mate_in": 2,
+  "fen": "7R/1R1K4/k7/pp6/8/8/8/8 w - - 0 1",
+  "hint": "Find a forcing first move that takes away squares. Then the mate follows.",
+  "explanation": "Kc6! forces a4, and then Ra8# is checkmate."
+ },
+ {
+  "theme": "Ladder mate",
+  "difficulty": 2,
+  "type": "mate",
+  "mate_in": 2,
+  "fen": "5k2/8/2r2q2/8/PP6/K7/8/8 b - - 0 1",
+  "hint": "Find a forcing first move that takes away squares. Then the mate follows.",
+  "explanation": "Qa1+! forces Kb3, and then Rc3# is checkmate."
+ },
+ {
+  "theme": "Ladder mate",
+  "difficulty": 2,
+  "type": "mate",
+  "mate_in": 2,
+  "fen": "7k/6pp/6b1/2K5/8/7R/2P5/R7 w - - 0 1",
+  "hint": "Find a forcing first move that takes away squares. Then the mate follows.",
+  "explanation": "Ra8+! forces Be8, and then Rxe8# is checkmate."
+ },
+ {
+  "theme": "Ladder mate",
+  "difficulty": 2,
+  "type": "mate",
+  "mate_in": 2,
+  "fen": "8/7k/6pp/2Q5/8/K4R2/8/8 w - - 0 1",
+  "hint": "Find a forcing first move that takes away squares. Then the mate follows.",
+  "explanation": "Qe7+! forces Kg8, and then Rf8# is checkmate."
+ },
+ {
+  "theme": "Ladder mate",
+  "difficulty": 2,
+  "type": "mate",
+  "mate_in": 2,
+  "fen": "7k/6pp/4R1b1/8/8/2K5/8/7Q w - - 0 1",
+  "hint": "Find a forcing first move that takes away squares. Then the mate follows.",
+  "explanation": "Qa8+! forces Be8, and then Qxe8# is checkmate."
+ },
+ {
+  "theme": "Ladder mate",
+  "difficulty": 2,
+  "type": "mate",
+  "mate_in": 2,
+  "fen": "8/8/8/1q6/2r5/6PP/k6K/8 b - - 0 1",
+  "hint": "Find a forcing first move that takes away squares. Then the mate follows.",
+  "explanation": "Qb2+! forces Kh1, and then Rc1# is checkmate."
+ }
+]

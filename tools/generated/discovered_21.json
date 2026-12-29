@@ -1,0 +1,38 @@
+[
+ {
+  "theme": "Discovered attack",
+  "difficulty": 3,
+  "type": "sequence",
+  "fen": "8/5r2/7B/6N1/1K6/4k3/8/8 w - - 0 1",
+  "solution": [
+   "g5-f7"
+  ],
+  "answer": "g5-f7",
+  "hint": "Move the piece in front so that the piece behind it suddenly attacks, and do something useful with the move.",
+  "explanation": "Nxf7+ captures the rook and uncovers an attack from the bishop on the king. The opponent cannot deal with both."
+ },
+ {
+  "theme": "Discovered attack",
+  "difficulty": 3,
+  "type": "sequence",
+  "fen": "8/2K5/7R/5n2/1P4b1/8/8/3k4 b - - 0 1",
+  "solution": [
+   "f5-h6"
+  ],
+  "answer": "f5-h6",
+  "hint": "Move the piece in front so that the piece behind it suddenly attacks, and do something useful with the move.",
+  "explanation": "Nxh6 captures the rook and uncovers an attack from the bishop on the king. The opponent cannot deal with both."
+ },
+ {
+  "theme": "Discovered attack",
+  "difficulty": 3,
+  "type": "sequence",
+  "fen": "8/8/6q1/2p3PR/5P1N/6p1/8/4K2k w - - 0 1",
+  "solution": [
+   "h4-g6"
+  ],
+  "answer": "h4-g6",
+  "hint": "Move the piece in front so that the piece behind it suddenly attacks, and do something useful with the move.",
+  "explanation": "Nxg6+ captures the queen and uncovers an attack from the rook on the king. The opponent cannot deal with both."
+ }
+]

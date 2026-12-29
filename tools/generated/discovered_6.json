@@ -1,0 +1,38 @@
+[
+ {
+  "theme": "Discovered attack",
+  "difficulty": 3,
+  "type": "sequence",
+  "fen": "8/8/kq1P4/8/N7/R7/8/4K3 w - - 0 1",
+  "solution": [
+   "a4-b6"
+  ],
+  "answer": "a4-b6",
+  "hint": "Move the piece in front so that the piece behind it suddenly attacks, and do something useful with the move.",
+  "explanation": "Nxb6+ captures the queen and uncovers an attack from the rook on the king. The opponent cannot deal with both."
+ },
+ {
+  "theme": "Discovered attack",
+  "difficulty": 3,
+  "type": "sequence",
+  "fen": "8/8/4pqpR/7N/8/7k/8/1K6 w - - 0 1",
+  "solution": [
+   "h5-f6"
+  ],
+  "answer": "h5-f6",
+  "hint": "Move the piece in front so that the piece behind it suddenly attacks, and do something useful with the move.",
+  "explanation": "Nxf6+ captures the queen and uncovers an attack from the rook on the king. The opponent cannot deal with both."
+ },
+ {
+  "theme": "Discovered attack",
+  "difficulty": 3,
+  "type": "sequence",
+  "fen": "8/3k4/8/8/4P3/8/Q7/1rn2K2 b - - 0 1",
+  "solution": [
+   "c1-a2"
+  ],
+  "answer": "c1-a2",
+  "hint": "Move the piece in front so that the piece behind it suddenly attacks, and do something useful with the move.",
+  "explanation": "Nxa2+ captures the queen and uncovers an attack from the rook on the king. The opponent cannot deal with both."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "theme": "Hanging piece",
+  "difficulty": 1,
+  "type": "sequence",
+  "fen": "1K3B2/4b3/8/8/8/k2P1B2/6P1/8 b - - 0 1",
+  "solution": [
+   "e7-f8"
+  ],
+  "answer": "e7-f8",
+  "hint": "Before every move ask: is anything undefended? Check which pieces are protected.",
+  "explanation": "Bxf8 wins a bishop for free: nothing protects it, while the other target is protected."
+ },
+ {
+  "theme": "Hanging piece",
+  "difficulty": 1,
+  "type": "sequence",
+  "fen": "1K6/8/4R3/8/1r1p1P2/P1r5/8/7k w - - 0 1",
+  "solution": [
+   "a3-b4"
+  ],
+  "answer": "a3-b4",
+  "hint": "Before every move ask: is anything undefended? Check which pieces are protected.",
+  "explanation": "axb4 wins a rook for free: nothing protects it, while the other target is protected."
+ }
+]

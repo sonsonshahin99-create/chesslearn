@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from '_icons.html' import icon %}
+{% block title %}Learn chess{% endblock %}
+{% block content %}
+<section class="hero hero-home">
+  <div class="hero-copy">
+    <p class="eyebrow">YOUR NEXT MOVE STARTS HERE</p>
+    <h1>{{ icon('chess-knight', 'icon heading-icon') }} Play smarter.<br><span>Learn faster.</span></h1>
+    <p class="lead">A focused chess workspace for building confidence one idea, puzzle and game at a time.</p>
+    <p class="hero-actions"><a class="btn primary big" href="{{ url_for('lesson', lesson_id=lessons[0].id) }}">Start learning <span aria-hidden="true">→</span></a>
+       <a class="btn big ghost" href="{{ url_for('play') }}">Play a game</a></p>
+    <div class="hero-stats"><span><strong>{{ lessons|length }}</strong> guided lessons</span><span><strong>{{ puzzle_count }}</strong> tactical puzzles</span><span><strong>{{ ai_level_count }}</strong> AI levels</span></div>
+  </div>
+  <div class="mini-board" aria-label="Decorative chess board preview"><div class="mini-board-grid">{% for i in range(64) %}<span class="mini-sq {% if ((i // 8) + (i % 8)) % 2 %}dark{% else %}light{% endif %}"></span>{% endfor %}</div><img class="mini-piece mini-knight" src="{{ url_for('static', filename='pieces/chessnut/wN.svg') }}" alt=""><img class="mini-piece mini-queen" src="{{ url_for('static', filename='pieces/chessnut/bQ.svg') }}" alt=""></div>
+</section>
+<section class="cards" aria-label="Features">
+  <article class="card feature-card"><span class="feature-icon">{{ icon('graduation-cap') }}</span><h2>Structured learning</h2><p>{{ lessons|length }} lessons turn fundamentals into practical board skills.</p><a href="{{ url_for('learn') }}">Browse lessons <span aria-hidden="true">→</span></a></article>
+  <article class="card feature-card"><span class="feature-icon">{{ icon('puzzle') }}</span><h2>Tactical puzzles</h2><p>{{ puzzle_count }} puzzles with hints, solutions and explanations to sharpen your eye.</p><a href="{{ url_for('puzzles_page') }}">Solve puzzles <span aria-hidden="true">→</span></a></article>
+  <article class="card feature-card"><span class="feature-icon">{{ icon('swords') }}</span><h2>Play & improve</h2><p>Practise against a friendly computer opponent at {{ ai_level_count }} levels.</p><a href="{{ url_for('play') }}">Start a game <span aria-hidden="true">→</span></a></article>
+  <article class="card feature-card"><span class="feature-icon">{{ icon('chart-no-axes-column') }}</span><h2>Track progress</h2><p>Save lessons, puzzles and game results with a free account.</p><a href="{{ url_for('progress_page') }}">View progress <span aria-hidden="true">→</span></a></article>
+</section>
+{% endblock %}

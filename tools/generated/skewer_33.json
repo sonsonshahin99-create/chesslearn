@@ -1,0 +1,30 @@
+[
+ {
+  "theme": "Skewer",
+  "difficulty": 2,
+  "type": "sequence",
+  "fen": "8/k7/6p1/8/P3K3/7b/2R5/8 b - - 0 1",
+  "solution": [
+   "h3-f5",
+   "e4-d5",
+   "f5-c2"
+  ],
+  "answer": "h3-f5",
+  "hint": "Attack the more valuable piece so that it must move, and take what stands behind it.",
+  "explanation": "Bf5+ attacks the king on e4. When it moves away, the rook on c2 is attacked: that is a skewer. After the reply, Bxc2 wins the rook."
+ },
+ {
+  "theme": "Skewer",
+  "difficulty": 2,
+  "type": "sequence",
+  "fen": "5K2/2p5/8/4p3/6Q1/8/q2k4/8 w - - 0 1",
+  "solution": [
+   "g4-g2",
+   "d2-c3",
+   "g2-a2"
+  ],
+  "answer": "g4-g2",
+  "hint": "Attack the more valuable piece so that it must move, and take what stands behind it.",
+  "explanation": "Qg2+ attacks the king on d2. When it moves away, the queen on a2 is attacked: that is a skewer. After the reply, Qxa2 wins the queen."
+ }
+]

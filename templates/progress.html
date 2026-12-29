@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from '_icons.html' import icon %}
+{% block title %}My progress{% endblock %}
+{% block content %}
+<h1>{{ icon('chart-no-axes-column', 'icon heading-icon') }} My progress</h1>
+<section id="anon" class="panel" hidden>
+  <p>Create a free account to save your lessons, puzzles and game results.</p>
+  <p><a class="btn primary" href="{{ url_for('register') }}">Sign up</a> <a class="btn" href="{{ url_for('login') }}">Log in</a></p>
+</section>
+<section id="dash" hidden>
+  <p>Hello, <strong id="who"></strong>!</p>
+  <div class="cards">
+    <article class="card"><h2>Lessons</h2><p class="big-num" id="lessons-txt"></p>
+      <div class="progress" role="progressbar" aria-label="Lessons completed" aria-valuemin="0" aria-valuenow="0"><div id="lessons-bar"></div></div>
+      <a href="{{ url_for('learn') }}">Continue learning &rarr;</a></article>
+    <article class="card"><h2>Puzzles</h2><p class="big-num" id="puzzles-txt"></p>
+      <div class="progress" role="progressbar" aria-label="Puzzles solved" aria-valuemin="0" aria-valuenow="0"><div id="puzzles-bar"></div></div>
+      <a href="{{ url_for('puzzles_page') }}">Solve more &rarr;</a></article>
+    <article class="card"><h2>Games vs computer</h2>
+      <p class="big-num"><span id="g-win">0</span> W &middot; <span id="g-draw">0</span> D &middot; <span id="g-loss">0</span> L</p>
+      <a href="{{ url_for('play') }}">Play a game &rarr;</a></article>
+  </div>
+  <h2>Recent games</h2>
+  <p id="no-games">No games yet.</p>
+  <table class="table"><thead><tr><th>Date</th><th>Level</th><th>Colour</th><th>Moves</th><th>Result</th></tr></thead><tbody id="recent"></tbody></table>
+</section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/progress.js') }}?v=20261226-2"></script>{% endblock %}

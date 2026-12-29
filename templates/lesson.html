@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from '_icons.html' import icon %}
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('learn') }}">&larr; All lessons</a></p>
+<h1>{{ icon('graduation-cap', 'icon heading-icon') }} {{ lesson.title }}</h1>
+<div id="lesson-main" class="two-col">
+  <div class="board-wrap"><div id="board"></div></div>
+  <section class="panel" aria-live="polite">
+    <p class="meta" id="step-count"></p>
+    <div class="progress" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="{{ lesson.steps|length }}" aria-valuenow="0"><div id="bar"></div></div>
+    <p id="step-text" class="step-text"></p>
+    <p id="feedback" class="feedback"></p>
+    <div class="actions">
+      <button id="prev" class="btn" type="button">Back</button>
+      <button id="hint" class="btn" type="button">Hint</button>
+      <button id="restart" class="btn" type="button">Reset step</button>
+      <button id="next" class="btn primary" type="button">Next step</button>
+    </div>
+  </section>
+</div>
+<section id="lesson-done" class="panel done" hidden>
+  <h2 tabindex="-1">Lesson complete! &#127881;</h2>
+  <p id="save-note"></p>
+  <p>
+    {% if next_id %}<a id="next-link" class="btn primary" href="{{ url_for('lesson', lesson_id=next_id) }}" hidden>Next lesson</a>{% endif %}
+    <a class="btn" href="{{ url_for('puzzles_page') }}">Practise with puzzles</a>
+    <a class="btn" href="{{ url_for('learn') }}">All lessons</a>
+  </p>
+</section>
+<script id="lesson-data" type="application/json" data-next="{{ next_id or '' }}">{{ lesson|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/lesson.js') }}?v=20261226-2"></script>{% endblock %}

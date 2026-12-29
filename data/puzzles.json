@@ -1,0 +1,1046 @@
+[
+  {
+    "id": "p01",
+    "title": "Back-rank mate",
+    "theme": "Back-rank mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+    "hint": "The black king is shut in by its own pawns.",
+    "explanation": "Ra8# - the pawns on f7, g7 and h7 take away every flight square."
+  },
+  {
+    "id": "p02",
+    "title": "Scholar's mate",
+    "theme": "Mate in one",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1",
+    "hint": "Look at the weakest black square.",
+    "explanation": "Qxf7# - the queen is protected by the bishop on c4 and the king has no escape."
+  },
+  {
+    "id": "p03",
+    "title": "Smothered mate",
+    "theme": "Smothered mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",
+    "hint": "A knight can give mate when the king is surrounded by its own pieces.",
+    "explanation": "Nf7# - the king is smothered by its own rook and pawns."
+  },
+  {
+    "id": "p04",
+    "title": "Fool's mate",
+    "theme": "Mate in one",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2",
+    "hint": "White weakened the king's diagonal. You play Black.",
+    "explanation": "Qh4# - the fastest possible checkmate in chess. Never play f3 and g4 on the first moves!"
+  },
+  {
+    "id": "p05",
+    "title": "Rook takes and mates",
+    "theme": "Back-rank mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+    "hint": "Captures can give checkmate too.",
+    "explanation": "Rxd8# - after the capture the king is still trapped on the back rank."
+  },
+  {
+    "id": "p06",
+    "title": "Queen and rook",
+    "theme": "Back-rank mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "7k/6pp/8/8/8/8/6PP/Q3R1K1 w - - 0 1",
+    "hint": "Two pieces can get to the eighth rank.",
+    "explanation": "Qa8# or Re8# - both are mate because the pawns block the king's escape."
+  },
+  {
+    "id": "p07",
+    "title": "Queen next to the king",
+    "theme": "Mate in one",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "8/8/8/8/8/5k2/4q3/7K b - - 0 1",
+    "hint": "Put the queen where your king protects her. You play Black.",
+    "explanation": "Qg2# - the queen is guarded by the black king and White cannot capture or escape."
+  },
+  {
+    "id": "p08",
+    "title": "Lone rook finisher",
+    "theme": "Mate in one",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "k7/8/1K6/8/8/8/8/7R w - - 0 1",
+    "hint": "The white king already covers a7 and b7.",
+    "explanation": "Rh8# - the rook controls the whole eighth rank."
+  },
+  {
+    "id": "p09",
+    "title": "Queen on the open file",
+    "theme": "Back-rank mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "6k1/5ppp/8/8/8/8/1Q3PPP/6K1 w - - 0 1",
+    "hint": "Use the open b-file.",
+    "explanation": "Qb8# - another back-rank pattern, this time with the queen."
+  },
+  {
+    "id": "p10",
+    "title": "Walk the king up",
+    "theme": "Mate in one",
+    "difficulty": 2,
+    "type": "mate",
+    "mate_in": 2,
+    "fen": "7k/8/5K2/8/8/8/8/R7 w - - 0 1",
+    "hint": "Bring the king closer first. Both Kg6 and Kf7 work.",
+    "explanation": "Kg6! forces Kg8 and then Ra8#. The king and the rook work together."
+  },
+  {
+    "id": "p11",
+    "title": "Rook roller",
+    "theme": "Ladder mate",
+    "difficulty": 2,
+    "type": "mate",
+    "mate_in": 2,
+    "fen": "7k/8/8/8/8/8/1R6/R5K1 w - - 0 1",
+    "hint": "Cut off the king along the seventh rank first.",
+    "explanation": "Rb7! forces the king to g8 and Ra8# finishes. This is the \"ladder\" method with two rooks."
+  },
+  {
+    "id": "p12",
+    "title": "Knight takes with a threat",
+    "theme": "Mate in two",
+    "difficulty": 3,
+    "type": "mate",
+    "mate_in": 2,
+    "fen": "r2qkb1r/pp2nppp/3p4/2pNN1B1/2BnP3/3P4/PPP2PPP/R2bK2R w KQkq - 1 1",
+    "hint": "Start with a check from the knight.",
+    "explanation": "Nf6+! gxf6 (forced) and Bxf7# finishes. A beautiful mate with the knights and bishops."
+  },
+  {
+    "id": "p13",
+    "title": "Fork the king and rook",
+    "theme": "Knight fork",
+    "difficulty": 1,
+    "type": "move",
+    "answer": "d5-c7",
+    "fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
+    "hint": "One move attacks the king and a rook.",
+    "explanation": "Nc7+ is a royal fork: after the king moves, Nxa8 wins a rook."
+  },
+  {
+    "id": "p14",
+    "title": "Knight fork 14",
+    "theme": "Knight fork",
+    "difficulty": 1,
+    "type": "sequence",
+    "fen": "8/7k/K3N3/8/4q3/6P1/8/8 w - - 0 1",
+    "solution": [
+      "e6-g5",
+      "h7-g8",
+      "g5-e4"
+    ],
+    "answer": "e6-g5",
+    "hint": "One move attacks two valuable pieces at once. Look for a square that hits both.",
+    "explanation": "Ng5+ forks the king on h7 and the queen on e4. The opponent can only save one of them. After the reply, Nxe4 wins the queen."
+  },
+  {
+    "id": "p15",
+    "title": "Skewer the queen",
+    "theme": "Skewer",
+    "difficulty": 2,
+    "type": "move",
+    "answer": "a1-a8",
+    "fen": "3k2q1/8/8/8/8/8/8/R3K3 w - - 0 1",
+    "hint": "Give check along the eighth rank.",
+    "explanation": "Ra8+ skewers: the king must move and Rxg8 wins the queen."
+  },
+  {
+    "id": "p16",
+    "title": "Free queen",
+    "theme": "Hanging piece",
+    "difficulty": 1,
+    "type": "move",
+    "answer": "d1-d5",
+    "fen": "4k3/8/8/3q4/8/8/8/3RK3 w - - 0 1",
+    "hint": "Is anything undefended?",
+    "explanation": "The queen on d5 hangs: Rxd5 wins it for free."
+  },
+  {
+    "id": "p17",
+    "title": "Skewer 17",
+    "theme": "Skewer",
+    "difficulty": 2,
+    "type": "sequence",
+    "fen": "6k1/8/P7/5r2/8/3K4/8/3Q4 b - - 0 1",
+    "solution": [
+      "f5-d5",
+      "d3-e2",
+      "d5-d1"
+    ],
+    "answer": "f5-d5",
+    "hint": "Attack the more valuable piece so that it must move, and take what stands behind it.",
+    "explanation": "Rd5+ attacks the king on d3. When it moves away, the queen on d1 is attacked: that is a skewer. After the reply, Rxd1 wins the queen."
+  },
+  {
+    "id": "p18",
+    "title": "Mate in one 6",
+    "theme": "Mate in one",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "5K2/8/k1N5/pp6/P7/4Q3/8/8 w - - 0 1",
+    "hint": "Look for a check where the king has no escape square and nothing can capture or block.",
+    "explanation": "Qa7# is checkmate: the king is attacked and every escape square is covered or blocked."
+  },
+  {
+    "id": "p19",
+    "title": "Mate in one 7",
+    "theme": "Mate in one",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "8/4b3/8/3k4/8/8/3q2P1/6RK b - - 0 1",
+    "hint": "Look for a check where the king has no escape square and nothing can capture or block.",
+    "explanation": "Qh6# is checkmate: the king is attacked and every escape square is covered or blocked."
+  },
+  {
+    "id": "p20",
+    "title": "Mate in one 8",
+    "theme": "Mate in one",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "2K3kb/5ppp/4P3/8/5Q2/8/8/8 w - - 0 1",
+    "hint": "Look for a check where the king has no escape square and nothing can capture or block.",
+    "explanation": "Qxf7# is checkmate: the king is attacked and every escape square is covered or blocked."
+  },
+  {
+    "id": "p21",
+    "title": "Mate in two 2",
+    "theme": "Mate in two",
+    "difficulty": 2,
+    "type": "mate",
+    "mate_in": 2,
+    "fen": "7B/8/k2P4/pp6/8/1K5Q/8/8 w - - 0 1",
+    "hint": "Find a forcing first move that takes away squares. Then the mate follows.",
+    "explanation": "Qc8+! forces Ka7, and then Bd4# is checkmate."
+  },
+  {
+    "id": "p22",
+    "title": "Mate in two 3",
+    "theme": "Mate in two",
+    "difficulty": 2,
+    "type": "mate",
+    "mate_in": 2,
+    "fen": "8/6k1/6b1/8/PP3q2/K7/8/8 b - - 0 1",
+    "hint": "Find a forcing first move that takes away squares. Then the mate follows.",
+    "explanation": "Qc1+! forces Kb3, and then Bf7# is checkmate."
+  },
+  {
+    "id": "p23",
+    "title": "Mate in two 4",
+    "theme": "Mate in two",
+    "difficulty": 2,
+    "type": "mate",
+    "mate_in": 2,
+    "fen": "8/8/1p2k3/5q2/6PP/7K/8/b7 b - - 0 1",
+    "hint": "Find a forcing first move that takes away squares. Then the mate follows.",
+    "explanation": "Qf1+! forces Kh2, and then Be5# is checkmate."
+  },
+  {
+    "id": "p24",
+    "title": "Mate in two 5",
+    "theme": "Mate in two",
+    "difficulty": 2,
+    "type": "mate",
+    "mate_in": 2,
+    "fen": "8/8/8/8/8/b1k5/q2NPPP1/5K2 b - - 0 1",
+    "hint": "Find a forcing first move that takes away squares. Then the mate follows.",
+    "explanation": "Qa1+! forces Nb1+, and then Qxb1# is checkmate."
+  },
+  {
+    "id": "p25",
+    "title": "Mate in two 6",
+    "theme": "Mate in two",
+    "difficulty": 2,
+    "type": "mate",
+    "mate_in": 2,
+    "fen": "k2K4/pp6/8/8/1Q2N3/8/8/8 w - - 0 1",
+    "hint": "Find a forcing first move that takes away squares. Then the mate follows.",
+    "explanation": "Kc7! forces a6, and then Qxb7# is checkmate."
+  },
+  {
+    "id": "p26",
+    "title": "Mate in two 7",
+    "theme": "Mate in two",
+    "difficulty": 2,
+    "type": "mate",
+    "mate_in": 2,
+    "fen": "8/8/6b1/8/8/5B2/2rk2PP/7K b - - 0 1",
+    "hint": "Find a forcing first move that takes away squares. Then the mate follows.",
+    "explanation": "Rc1+! forces Bd1, and then Rxd1# is checkmate."
+  },
+  {
+    "id": "p27",
+    "title": "Mate in two 8",
+    "theme": "Mate in two",
+    "difficulty": 2,
+    "type": "mate",
+    "mate_in": 2,
+    "fen": "8/3K3k/6pp/8/2Q5/8/7P/4B3 w - - 0 1",
+    "hint": "Find a forcing first move that takes away squares. Then the mate follows.",
+    "explanation": "Qf7+! forces Kh8, and then Bc3# is checkmate."
+  },
+  {
+    "id": "p28",
+    "title": "Mate in two 9",
+    "theme": "Mate in two",
+    "difficulty": 2,
+    "type": "mate",
+    "mate_in": 2,
+    "fen": "6k1/5r1b/8/8/8/8/PPN5/K7 b - - 0 1",
+    "hint": "Find a forcing first move that takes away squares. Then the mate follows.",
+    "explanation": "Rf1+! forces Ne1, and then Rxe1# is checkmate."
+  },
+  {
+    "id": "p29",
+    "title": "Back-rank mate 5",
+    "theme": "Back-rank mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "8/8/8/8/n5r1/8/3PPP1k/4K3 b - - 0 1",
+    "hint": "The king is shut in by its own pawns. Use the back rank.",
+    "explanation": "Rg1# is checkmate: the king is attacked and every escape square is covered or blocked."
+  },
+  {
+    "id": "p30",
+    "title": "Back-rank mate 6",
+    "theme": "Back-rank mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "8/8/6b1/2q4k/8/8/5PPP/6K1 b - - 0 1",
+    "hint": "The king is shut in by its own pawns. Use the back rank.",
+    "explanation": "Qc1# is checkmate: the king is attacked and every escape square is covered or blocked."
+  },
+  {
+    "id": "p31",
+    "title": "Back-rank mate 7",
+    "theme": "Back-rank mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "7k/6pp/8/8/8/1Q4P1/4K3/2N5 w - - 0 1",
+    "hint": "The king is shut in by its own pawns. Use the back rank.",
+    "explanation": "Qb8# is checkmate: the king is attacked and every escape square is covered or blocked."
+  },
+  {
+    "id": "p32",
+    "title": "Back-rank mate 8",
+    "theme": "Back-rank mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "3k2K1/6N1/3Pn3/1Q6/8/8/8/8 w - - 0 1",
+    "hint": "The king is shut in by its own pawns. Use the back rank.",
+    "explanation": "Qe8# is checkmate: the king is attacked and every escape square is covered or blocked."
+  },
+  {
+    "id": "p33",
+    "title": "Back-rank mate 9",
+    "theme": "Back-rank mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "8/8/5kn1/8/8/8/2PPP2r/3K4 b - - 0 1",
+    "hint": "The king is shut in by its own pawns. Use the back rank.",
+    "explanation": "Rh1# is checkmate: the king is attacked and every escape square is covered or blocked."
+  },
+  {
+    "id": "p34",
+    "title": "Back-rank mate 10",
+    "theme": "Back-rank mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "q7/8/8/2p5/8/8/2PPP1k1/3K2n1 b - - 0 1",
+    "hint": "The king is shut in by its own pawns. Use the back rank.",
+    "explanation": "Qa1# is checkmate: the king is attacked and every escape square is covered or blocked."
+  },
+  {
+    "id": "p35",
+    "title": "Back-rank mate 11",
+    "theme": "Back-rank mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "7k/1R4pp/1R2P3/K7/8/8/8/8 w - - 0 1",
+    "hint": "The king is shut in by its own pawns. Use the back rank.",
+    "explanation": "Rb8# is checkmate: the king is attacked and every escape square is covered or blocked."
+  },
+  {
+    "id": "p36",
+    "title": "Back-rank mate 12",
+    "theme": "Back-rank mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "3k4/2ppp2K/8/8/6Q1/3N4/8/8 w - - 0 1",
+    "hint": "The king is shut in by its own pawns. Use the back rank.",
+    "explanation": "Qg8# is checkmate: the king is attacked and every escape square is covered or blocked."
+  },
+  {
+    "id": "p37",
+    "title": "Smothered mate 2",
+    "theme": "Smothered mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "kr6/pp6/7K/PN6/8/5R2/8/8 w - - 0 1",
+    "hint": "A knight can mate when the king has no free squares.",
+    "explanation": "Nc7# is checkmate: the king is attacked and every escape square is covered or blocked."
+  },
+  {
+    "id": "p38",
+    "title": "Smothered mate 3",
+    "theme": "Smothered mate",
+    "difficulty": 1,
+    "type": "mate",
+    "mate_in": 1,
+    "fen": "8/8/8/3k4/1n6/6p1/PP1q4/KR6 b - - 0 1",
+    "hint": "A knight can mate when the king has no free squares.",
+    "explanation": "Nc2# is checkmate: the king is attacked and every escape square is covered or blocked."
+  },
+  {
+    "id": "p39",
+    "title": "Ladder mate 2",
+    "theme": "Ladder mate",
+    "difficulty": 2,
+    "type": "mate",
+    "mate_in": 2,
+    "fen": "4k3/8/8/6r1/8/8/1r2NPPP/6K1 b - - 0 1",
+    "hint": "Find a forcing first move that takes away squares. Then the mate follows.",
+    "explanation": "Rb1+! forces Nc1, and then Rxc1# is checkmate."
+  },
+  {
+    "id": "p40",
+    "title": "Ladder mate 3",
+    "theme": "Ladder mate",
+    "difficulty": 2,
+    "type": "mate",
+    "mate_in": 2,
+    "fen": "k6K/p7/8/7R/8/R7/8/8 w - - 0 1",
+    "hint": "Find a forcing first move that takes away squares. Then the mate follows.",
+    "explanation": "Rb5! forces a6, and then Rxa6# is checkmate."
+  },
+  {
+    "id": "p41",
+    "title": "Ladder mate 4",
+    "theme": "Ladder mate",
+    "difficulty": 2,
+    "type": "mate",
+    "mate_in": 2,
+    "fen": "8/8/8/3k4/PPq5/Kp6/8/6r1 b - - 0 1",
+    "hint": "Find a forcing first move that takes away squares. Then the mate follows.",
+    "explanation": "Qc3! forces a5, and then Ra1# is checkmate."
+  },
+  {
+    "id": "p42",
+    "title": "Ladder mate 5",
+    "theme": "Ladder mate",
+    "difficulty": 2,
+    "type": "mate",
+    "mate_in": 2,
+    "fen": "1k6/2p5/8/6Q1/R7/8/8/4K3 w - - 0 1",
+    "hint": "Find a forcing first move that takes away squares. Then the mate follows.",
+    "explanation": "Qb5+! forces Kc8, and then Ra8# is checkmate."
+  },
+  {
+    "id": "p43",
+    "title": "Knight fork 3",
+    "theme": "Knight fork",
+    "difficulty": 1,
+    "type": "sequence",
+    "fen": "4r3/p7/8/3p1N1k/8/8/3K4/8 w - - 0 1",
+    "solution": [
+      "f5-g7",
+      "h5-g6",
+      "g7-e8"
+    ],
+    "answer": "f5-g7",
+    "hint": "One move attacks two valuable pieces at once. Look for a square that hits both.",
+    "explanation": "Ng7+ forks the king on h5 and the rook on e8. The opponent can only save one of them. After the reply, Nxe8 wins the rook."
+  },
+  {
+    "id": "p44",
+    "title": "Knight fork 4",
+    "theme": "Knight fork",
+    "difficulty": 1,
+    "type": "sequence",
+    "fen": "8/8/4P1n1/8/4P3/3K1Q2/k7/8 b - - 0 1",
+    "solution": [
+      "g6-e5"
+    ],
+    "answer": "g6-e5",
+    "hint": "One move attacks two valuable pieces at once. Look for a square that hits both.",
+    "explanation": "Ne5+ forks the king on d3 and the queen on f3. The opponent can only save one of them."
+  },
+  {
+    "id": "p45",
+    "title": "Knight fork 5",
+    "theme": "Knight fork",
+    "difficulty": 1,
+    "type": "sequence",
+    "fen": "1K6/8/8/8/3PN3/1k3q2/8/8 w - - 0 1",
+    "solution": [
+      "e4-d2",
+      "b3-a4",
+      "d2-f3"
+    ],
+    "answer": "e4-d2",
+    "hint": "One move attacks two valuable pieces at once. Look for a square that hits both.",
+    "explanation": "Nd2+ forks the king on b3 and the queen on f3. The opponent can only save one of them. After the reply, Nxf3 wins the queen."
+  },
+  {
+    "id": "p46",
+    "title": "Knight fork 6",
+    "theme": "Knight fork",
+    "difficulty": 1,
+    "type": "sequence",
+    "fen": "8/8/2R3K1/8/8/3n4/8/k7 b - - 0 1",
+    "solution": [
+      "d3-e5",
+      "g6-g7",
+      "e5-c6"
+    ],
+    "answer": "d3-e5",
+    "hint": "One move attacks two valuable pieces at once. Look for a square that hits both.",
+    "explanation": "Ne5+ forks the king on g6 and the rook on c6. The opponent can only save one of them. After the reply, Nxc6 wins the rook."
+  },
+  {
+    "id": "p47",
+    "title": "Knight fork 7",
+    "theme": "Knight fork",
+    "difficulty": 1,
+    "type": "sequence",
+    "fen": "8/8/4K3/k7/4n3/7B/1P6/8 b - - 0 1",
+    "solution": [
+      "e4-g5",
+      "e6-d7",
+      "g5-h3"
+    ],
+    "answer": "e4-g5",
+    "hint": "One move attacks two valuable pieces at once. Look for a square that hits both.",
+    "explanation": "Ng5+ forks the king on e6 and the bishop on h3. The opponent can only save one of them. After the reply, Nxh3 wins the bishop."
+  },
+  {
+    "id": "p48",
+    "title": "Knight fork 8",
+    "theme": "Knight fork",
+    "difficulty": 1,
+    "type": "sequence",
+    "fen": "5K2/3p4/8/8/4k3/8/4q3/7N w - - 0 1",
+    "solution": [
+      "h1-g3",
+      "e4-f3",
+      "g3-e2"
+    ],
+    "answer": "h1-g3",
+    "hint": "One move attacks two valuable pieces at once. Look for a square that hits both.",
+    "explanation": "Ng3+ forks the king on e4 and the queen on e2. The opponent can only save one of them. After the reply, Nxe2 wins the queen."
+  },
+  {
+    "id": "p49",
+    "title": "Knight fork 9",
+    "theme": "Knight fork",
+    "difficulty": 1,
+    "type": "sequence",
+    "fen": "6R1/8/1P6/3n4/6K1/P7/8/1k6 b - - 0 1",
+    "solution": [
+      "d5-f6",
+      "g4-f5",
+      "f6-g8"
+    ],
+    "answer": "d5-f6",
+    "hint": "One move attacks two valuable pieces at once. Look for a square that hits both.",
+    "explanation": "Nf6+ forks the king on g4 and the rook on g8. The opponent can only save one of them. After the reply, Nxg8 wins the rook."
+  },
+  {
+    "id": "p50",
+    "title": "Knight fork 10",
+    "theme": "Knight fork",
+    "difficulty": 1,
+    "type": "sequence",
+    "fen": "3K4/6B1/6p1/6n1/8/3k4/8/8 b - - 0 1",
+    "solution": [
+      "g5-e6",
+      "d8-e8",
+      "e6-g7"
+    ],
+    "answer": "g5-e6",
+    "hint": "One move attacks two valuable pieces at once. Look for a square that hits both.",
+    "explanation": "Ne6+ forks the king on d8 and the bishop on g7. The opponent can only save one of them. After the reply, Nxg7+ wins the bishop."
+  },
+  {
+    "id": "p51",
+    "title": "Knight fork 11",
+    "theme": "Knight fork",
+    "difficulty": 1,
+    "type": "sequence",
+    "fen": "8/7k/3K4/2Q1p3/4P3/6n1/8/8 b - - 0 1",
+    "solution": [
+      "g3-e4",
+      "d6-d5",
+      "e4-c5"
+    ],
+    "answer": "g3-e4",
+    "hint": "One move attacks two valuable pieces at once. Look for a square that hits both.",
+    "explanation": "Nxe4+ forks the king on d6 and the queen on c5. The opponent can only save one of them. After the reply, Nxc5 wins the queen."
+  },
+  {
+    "id": "p52",
+    "title": "Skewer 3",
+    "theme": "Skewer",
+    "difficulty": 2,
+    "type": "sequence",
+    "fen": "2K2B2/8/3P4/8/1p3k2/2P1r3/8/8 w - - 0 1",
+    "solution": [
+      "f8-h6",
+      "f4-f3",
+      "h6-e3"
+    ],
+    "answer": "f8-h6",
+    "hint": "Attack the more valuable piece so that it must move, and take what stands behind it.",
+    "explanation": "Bh6+ attacks the king on f4. When it moves away, the rook on e3 is attacked: that is a skewer. After the reply, Bxe3 wins the rook."
+  },
+  {
+    "id": "p53",
+    "title": "Skewer 4",
+    "theme": "Skewer",
+    "difficulty": 2,
+    "type": "sequence",
+    "fen": "8/8/6p1/1KP3R1/8/8/8/2qk4 w - - 0 1",
+    "solution": [
+      "g5-g1",
+      "d1-c2",
+      "g1-c1"
+    ],
+    "answer": "g5-g1",
+    "hint": "Attack the more valuable piece so that it must move, and take what stands behind it.",
+    "explanation": "Rg1+ attacks the king on d1. When it moves away, the queen on c1 is attacked: that is a skewer. After the reply, Rxc1+ wins the queen."
+  },
+  {
+    "id": "p54",
+    "title": "Skewer 5",
+    "theme": "Skewer",
+    "difficulty": 2,
+    "type": "sequence",
+    "fen": "8/4r3/8/1K4p1/7k/8/1R6/8 b - - 0 1",
+    "solution": [
+      "e7-b7",
+      "b5-a6",
+      "b7-b2"
+    ],
+    "answer": "e7-b7",
+    "hint": "Attack the more valuable piece so that it must move, and take what stands behind it.",
+    "explanation": "Rb7+ attacks the king on b5. When it moves away, the rook on b2 is attacked: that is a skewer. After the reply, Rxb2 wins the rook."
+  },
+  {
+    "id": "p55",
+    "title": "Skewer 6",
+    "theme": "Skewer",
+    "difficulty": 2,
+    "type": "sequence",
+    "fen": "8/1Q1K4/8/8/5r2/1p5P/2k5/8 b - - 0 1",
+    "solution": [
+      "f4-f7",
+      "d7-c8",
+      "f7-b7"
+    ],
+    "answer": "f4-f7",
+    "hint": "Attack the more valuable piece so that it must move, and take what stands behind it.",
+    "explanation": "Rf7+ attacks the king on d7. When it moves away, the queen on b7 is attacked: that is a skewer. After the reply, Rxb7 wins the queen."
+  },
+  {
+    "id": "p56",
+    "title": "Skewer 7",
+    "theme": "Skewer",
+    "difficulty": 2,
+    "type": "sequence",
+    "fen": "4r3/8/8/2K3P1/8/2QP4/8/6k1 b - - 0 1",
+    "solution": [
+      "e8-c8",
+      "c5-d4",
+      "c8-c3"
+    ],
+    "answer": "e8-c8",
+    "hint": "Attack the more valuable piece so that it must move, and take what stands behind it.",
+    "explanation": "Rc8+ attacks the king on c5. When it moves away, the queen on c3 is attacked: that is a skewer. After the reply, Rxc3 wins the queen."
+  },
+  {
+    "id": "p57",
+    "title": "Skewer 8",
+    "theme": "Skewer",
+    "difficulty": 2,
+    "type": "sequence",
+    "fen": "8/1R6/5K2/4P3/8/8/4k2r/8 w - - 0 1",
+    "solution": [
+      "b7-b2",
+      "e2-d3",
+      "b2-h2"
+    ],
+    "answer": "b7-b2",
+    "hint": "Attack the more valuable piece so that it must move, and take what stands behind it.",
+    "explanation": "Rb2+ attacks the king on e2. When it moves away, the rook on h2 is attacked: that is a skewer. After the reply, Rxh2 wins the rook."
+  },
+  {
+    "id": "p58",
+    "title": "Skewer 9",
+    "theme": "Skewer",
+    "difficulty": 2,
+    "type": "sequence",
+    "fen": "8/k7/6p1/8/P3K3/7b/2R5/8 b - - 0 1",
+    "solution": [
+      "h3-f5",
+      "e4-d5",
+      "f5-c2"
+    ],
+    "answer": "h3-f5",
+    "hint": "Attack the more valuable piece so that it must move, and take what stands behind it.",
+    "explanation": "Bf5+ attacks the king on e4. When it moves away, the rook on c2 is attacked: that is a skewer. After the reply, Bxc2 wins the rook."
+  },
+  {
+    "id": "p59",
+    "title": "Discovered attack 1",
+    "theme": "Discovered attack",
+    "difficulty": 3,
+    "type": "sequence",
+    "fen": "8/5r2/7B/6N1/1K6/4k3/8/8 w - - 0 1",
+    "solution": [
+      "g5-f7"
+    ],
+    "answer": "g5-f7",
+    "hint": "Move the piece in front so that the piece behind it suddenly attacks, and do something useful with the move.",
+    "explanation": "Nxf7+ captures the rook and uncovers an attack from the bishop on the king. The opponent cannot deal with both."
+  },
+  {
+    "id": "p60",
+    "title": "Discovered attack 2",
+    "theme": "Discovered attack",
+    "difficulty": 3,
+    "type": "sequence",
+    "fen": "8/2K5/7R/5n2/1P4b1/8/8/3k4 b - - 0 1",
+    "solution": [
+      "f5-h6"
+    ],
+    "answer": "f5-h6",
+    "hint": "Move the piece in front so that the piece behind it suddenly attacks, and do something useful with the move.",
+    "explanation": "Nxh6 captures the rook and uncovers an attack from the bishop on the king. The opponent cannot deal with both."
+  },
+  {
+    "id": "p61",
+    "title": "Discovered attack 3",
+    "theme": "Discovered attack",
+    "difficulty": 3,
+    "type": "sequence",
+    "fen": "8/8/6q1/2p3PR/5P1N/6p1/8/4K2k w - - 0 1",
+    "solution": [
+      "h4-g6"
+    ],
+    "answer": "h4-g6",
+    "hint": "Move the piece in front so that the piece behind it suddenly attacks, and do something useful with the move.",
+    "explanation": "Nxg6+ captures the queen and uncovers an attack from the rook on the king. The opponent cannot deal with both."
+  },
+  {
+    "id": "p62",
+    "title": "Discovered attack 4",
+    "theme": "Discovered attack",
+    "difficulty": 3,
+    "type": "sequence",
+    "fen": "8/8/kq1P4/8/N7/R7/8/4K3 w - - 0 1",
+    "solution": [
+      "a4-b6"
+    ],
+    "answer": "a4-b6",
+    "hint": "Move the piece in front so that the piece behind it suddenly attacks, and do something useful with the move.",
+    "explanation": "Nxb6+ captures the queen and uncovers an attack from the rook on the king. The opponent cannot deal with both."
+  },
+  {
+    "id": "p63",
+    "title": "Discovered attack 5",
+    "theme": "Discovered attack",
+    "difficulty": 3,
+    "type": "sequence",
+    "fen": "8/8/4pqpR/7N/8/7k/8/1K6 w - - 0 1",
+    "solution": [
+      "h5-f6"
+    ],
+    "answer": "h5-f6",
+    "hint": "Move the piece in front so that the piece behind it suddenly attacks, and do something useful with the move.",
+    "explanation": "Nxf6+ captures the queen and uncovers an attack from the rook on the king. The opponent cannot deal with both."
+  },
+  {
+    "id": "p64",
+    "title": "Discovered attack 6",
+    "theme": "Discovered attack",
+    "difficulty": 3,
+    "type": "sequence",
+    "fen": "8/3k4/8/8/4P3/8/Q7/1rn2K2 b - - 0 1",
+    "solution": [
+      "c1-a2"
+    ],
+    "answer": "c1-a2",
+    "hint": "Move the piece in front so that the piece behind it suddenly attacks, and do something useful with the move.",
+    "explanation": "Nxa2+ captures the queen and uncovers an attack from the rook on the king. The opponent cannot deal with both."
+  },
+  {
+    "id": "p65",
+    "title": "Hanging piece 2",
+    "theme": "Hanging piece",
+    "difficulty": 1,
+    "type": "sequence",
+    "fen": "2K5/8/8/7p/1q2p3/3b3k/3B4/8 w - - 0 1",
+    "solution": [
+      "d2-b4"
+    ],
+    "answer": "d2-b4",
+    "hint": "Before every move ask: is anything undefended? Check which pieces are protected.",
+    "explanation": "Bxb4 wins a queen for free: nothing protects it, while the other target is protected."
+  },
+  {
+    "id": "p66",
+    "title": "Hanging piece 3",
+    "theme": "Hanging piece",
+    "difficulty": 1,
+    "type": "sequence",
+    "fen": "3k3K/8/8/2p5/1r5P/3b3R/8/8 w - - 0 1",
+    "solution": [
+      "h3-d3"
+    ],
+    "answer": "h3-d3",
+    "hint": "Before every move ask: is anything undefended? Check which pieces are protected.",
+    "explanation": "Rxd3+ wins a bishop for free: nothing protects it, while the other target is protected."
+  },
+  {
+    "id": "p67",
+    "title": "Hanging piece 4",
+    "theme": "Hanging piece",
+    "difficulty": 1,
+    "type": "sequence",
+    "fen": "8/k6K/2P5/1p1p4/2n5/8/8/1r5Q w - - 0 1",
+    "solution": [
+      "h1-b1"
+    ],
+    "answer": "h1-b1",
+    "hint": "Before every move ask: is anything undefended? Check which pieces are protected.",
+    "explanation": "Qxb1 wins a rook for free: nothing protects it, while the other target is protected."
+  },
+  {
+    "id": "p68",
+    "title": "Hanging piece 5",
+    "theme": "Hanging piece",
+    "difficulty": 1,
+    "type": "sequence",
+    "fen": "3R3q/8/8/1B4p1/P4p2/5K2/8/7k b - - 0 1",
+    "solution": [
+      "h8-d8"
+    ],
+    "answer": "h8-d8",
+    "hint": "Before every move ask: is anything undefended? Check which pieces are protected.",
+    "explanation": "Qxd8 wins a rook for free: nothing protects it, while the other target is protected."
+  },
+  {
+    "id": "p69",
+    "title": "Hanging piece 6",
+    "theme": "Hanging piece",
+    "difficulty": 1,
+    "type": "sequence",
+    "fen": "K7/3p4/3R3q/8/8/2p5/1r6/7k w - - 0 1",
+    "solution": [
+      "d6-h6"
+    ],
+    "answer": "d6-h6",
+    "hint": "Before every move ask: is anything undefended? Check which pieces are protected.",
+    "explanation": "Rxh6+ wins a queen for free: nothing protects it, while the other target is protected."
+  },
+  {
+    "id": "p70",
+    "title": "Hanging piece 7",
+    "theme": "Hanging piece",
+    "difficulty": 1,
+    "type": "sequence",
+    "fen": "8/R2n4/8/8/3p4/4r3/7k/K7 w - - 0 1",
+    "solution": [
+      "a7-d7"
+    ],
+    "answer": "a7-d7",
+    "hint": "Before every move ask: is anything undefended? Check which pieces are protected.",
+    "explanation": "Rxd7 wins a knight for free: nothing protects it, while the other target is protected."
+  },
+  {
+    "id": "p71",
+    "title": "Hanging piece 8",
+    "theme": "Hanging piece",
+    "difficulty": 1,
+    "type": "sequence",
+    "fen": "K1k5/8/8/1p5P/n7/5r2/2P2Q2/8 w - - 0 1",
+    "solution": [
+      "f2-f3"
+    ],
+    "answer": "f2-f3",
+    "hint": "Before every move ask: is anything undefended? Check which pieces are protected.",
+    "explanation": "Qxf3 wins a rook for free: nothing protects it, while the other target is protected."
+  },
+  {
+    "id": "p72",
+    "title": "Removing the defender 1",
+    "theme": "Removing the defender",
+    "difficulty": 3,
+    "type": "sequence",
+    "fen": "7k/p7/4n3/p1B5/1P2P2K/1r2R3/8/8 b - - 0 1",
+    "solution": [
+      "e6-c5",
+      "e3-b3",
+      "c5-b3"
+    ],
+    "answer": "e6-c5",
+    "hint": "One enemy piece is doing a job: protecting something. Take it away.",
+    "explanation": "Nxc5 takes the bishop that protects the rook on e3. Once the defender is gone, the rook on b3 wins the rook. After the reply, Nxb3 wins the rook."
+  },
+  {
+    "id": "p73",
+    "title": "Removing the defender 2",
+    "theme": "Removing the defender",
+    "difficulty": 3,
+    "type": "sequence",
+    "fen": "8/8/4nP2/3R4/k4N2/3rP3/8/6K1 b - - 0 1",
+    "solution": [
+      "e6-f4"
+    ],
+    "answer": "e6-f4",
+    "hint": "One enemy piece is doing a job: protecting something. Take it away.",
+    "explanation": "Nxf4 takes the knight that protects the rook on d5. Once the defender is gone, the rook on d3 wins the rook."
+  },
+  {
+    "id": "p74",
+    "title": "Removing the defender 3",
+    "theme": "Removing the defender",
+    "difficulty": 3,
+    "type": "sequence",
+    "fen": "4K1k1/8/8/4R3/2N2pP1/1P2r3/1n6/8 b - - 0 1",
+    "solution": [
+      "b2-c4",
+      "e5-e3",
+      "c4-e3"
+    ],
+    "answer": "b2-c4",
+    "hint": "One enemy piece is doing a job: protecting something. Take it away.",
+    "explanation": "Nxc4 takes the knight that protects the rook on e5. Once the defender is gone, the rook on e3 wins the rook. After the reply, Nxe3 wins the rook."
+  },
+  {
+    "id": "p75",
+    "title": "Removing the defender 4",
+    "theme": "Removing the defender",
+    "difficulty": 3,
+    "type": "sequence",
+    "fen": "1k6/8/1P1p1r2/3Pb3/2N5/5R2/8/1K6 w - - 0 1",
+    "solution": [
+      "c4-e5",
+      "f6-f3",
+      "e5-f3"
+    ],
+    "answer": "c4-e5",
+    "hint": "One enemy piece is doing a job: protecting something. Take it away.",
+    "explanation": "Nxe5 takes the bishop that protects the rook on f6. Once the defender is gone, the rook on f3 wins the rook. After the reply, Nxf3 wins the rook."
+  },
+  {
+    "id": "p76",
+    "title": "Removing the defender 5",
+    "theme": "Removing the defender",
+    "difficulty": 3,
+    "type": "sequence",
+    "fen": "8/K5k1/3b4/7p/5N2/2p1P3/4R2r/8 b - - 0 1",
+    "solution": [
+      "d6-f4",
+      "e2-h2",
+      "f4-h2"
+    ],
+    "answer": "d6-f4",
+    "hint": "One enemy piece is doing a job: protecting something. Take it away.",
+    "explanation": "Bxf4 takes the knight that protects the rook on e2. Once the defender is gone, the rook on h2 wins the rook. After the reply, Bxh2 wins the rook."
+  },
+  {
+    "id": "p77",
+    "title": "Removing the defender 6",
+    "theme": "Removing the defender",
+    "difficulty": 3,
+    "type": "sequence",
+    "fen": "1K6/8/6R1/1k1p3P/4n3/3p2r1/8/7B w - - 0 1",
+    "solution": [
+      "h1-e4"
+    ],
+    "answer": "h1-e4",
+    "hint": "One enemy piece is doing a job: protecting something. Take it away.",
+    "explanation": "Bxe4 takes the knight that protects the rook on g3. Once the defender is gone, the rook on g6 wins the rook."
+  },
+  {
+    "id": "p78",
+    "title": "King and pawn endgame 1",
+    "theme": "King and pawn endgame",
+    "difficulty": 3,
+    "type": "move",
+    "answer": "g4-f3",
+    "fen": "8/8/8/8/4p1k1/8/8/5K2 b - - 0 1",
+    "hint": "Think about the opposition and the key squares in front of the pawn.",
+    "explanation": "Kf3 is the only move that keeps the win. Every other move lets the defending king hold the draw."
+  },
+  {
+    "id": "p79",
+    "title": "King and pawn endgame 2",
+    "theme": "King and pawn endgame",
+    "difficulty": 3,
+    "type": "move",
+    "answer": "e2-e3",
+    "fen": "8/8/8/3p4/8/2K5/4k3/8 b - - 0 1",
+    "hint": "Think about the opposition and the key squares in front of the pawn.",
+    "explanation": "Ke3 is the only move that keeps the win. Every other move lets the defending king hold the draw."
+  },
+  {
+    "id": "p80",
+    "title": "King and pawn endgame 3",
+    "theme": "King and pawn endgame",
+    "difficulty": 3,
+    "type": "move",
+    "answer": "d4-e3",
+    "fen": "8/8/8/8/3k1p2/8/8/6K1 b - - 0 1",
+    "hint": "Think about the opposition and the key squares in front of the pawn.",
+    "explanation": "Ke3 is the only move that keeps the win. Every other move lets the defending king hold the draw."
+  },
+  {
+    "id": "p81",
+    "title": "King and pawn endgame 4",
+    "theme": "King and pawn endgame",
+    "difficulty": 3,
+    "type": "move",
+    "answer": "d4-c5",
+    "fen": "8/8/Kp6/8/3k4/8/8/8 b - - 0 1",
+    "hint": "Think about the opposition and the key squares in front of the pawn.",
+    "explanation": "Kc5 is the only move that keeps the win. Every other move lets the defending king hold the draw."
+  }
+]

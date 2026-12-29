@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from '_icons.html' import icon %}
+{% block title %}Lessons{% endblock %}
+{% block content %}
+<h1>{{ icon('book-open', 'icon heading-icon') }} Lessons</h1>
+<p class="lead">Work through the lessons in order. Each step explains one idea and asks you to try it on the board.</p>
+<ol class="lesson-list" id="lesson-list">
+  {% for l in lessons %}
+  <li class="card" data-id="{{ l.id }}">
+    <h2><a href="{{ url_for('lesson', lesson_id=l.id) }}">{{ loop.index }}. {{ l.title }}</a></h2>
+    <p>{{ l.summary }}</p>
+    <p class="meta">{{ l.level }} &middot; about {{ l.minutes }} minutes &middot; {{ l.steps|length }} steps
+      <span class="done-badge" hidden>&#10003; Completed</span></p>
+  </li>
+  {% endfor %}
+</ol>
+{% endblock %}
+{% block scripts %}
+{% if current_user %}
+<script type="module">
+  import { api } from "{{ url_for('static', filename='js/common.js') }}";
+  const r = await api('/api/progress');
+  if (r.ok) for (const id of r.data.lessons.done) {
+    const li = document.querySelector(`[data-id="${CSS.escape(id)}"] .done-badge`);
+    if (li) li.hidden = false;
+  }
+</script>
+{% endif %}
+{% endblock %}

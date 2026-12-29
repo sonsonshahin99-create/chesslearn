@@ -1,0 +1,16 @@
+[
+ {
+  "theme": "Removing the defender",
+  "difficulty": 3,
+  "type": "sequence",
+  "fen": "8/1r3R2/3N4/4P2P/2n4k/8/8/7K b - - 0 1",
+  "solution": [
+   "c4-d6",
+   "f7-b7",
+   "d6-b7"
+  ],
+  "answer": "c4-d6",
+  "hint": "One enemy piece is doing a job: protecting something. Take it away.",
+  "explanation": "Nxd6 takes the knight that protects the rook on f7. Once the defender is gone, the rook on b7 wins the rook. After the reply, Nxb7 wins the rook."
+ }
+]

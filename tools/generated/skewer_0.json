@@ -1,0 +1,44 @@
+[
+ {
+  "theme": "Skewer",
+  "difficulty": 2,
+  "type": "sequence",
+  "fen": "6k1/8/P7/5r2/8/3K4/8/3Q4 b - - 0 1",
+  "solution": [
+   "f5-d5",
+   "d3-e2",
+   "d5-d1"
+  ],
+  "answer": "f5-d5",
+  "hint": "Attack the more valuable piece so that it must move, and take what stands behind it.",
+  "explanation": "Rd5+ attacks the king on d3. When it moves away, the queen on d1 is attacked: that is a skewer. After the reply, Rxd1 wins the queen."
+ },
+ {
+  "theme": "Skewer",
+  "difficulty": 2,
+  "type": "sequence",
+  "fen": "2K2B2/8/3P4/8/1p3k2/2P1r3/8/8 w - - 0 1",
+  "solution": [
+   "f8-h6",
+   "f4-f3",
+   "h6-e3"
+  ],
+  "answer": "f8-h6",
+  "hint": "Attack the more valuable piece so that it must move, and take what stands behind it.",
+  "explanation": "Bh6+ attacks the king on f4. When it moves away, the rook on e3 is attacked: that is a skewer. After the reply, Bxe3 wins the rook."
+ },
+ {
+  "theme": "Skewer",
+  "difficulty": 2,
+  "type": "sequence",
+  "fen": "8/8/6p1/1KP3R1/8/8/8/2qk4 w - - 0 1",
+  "solution": [
+   "g5-g1",
+   "d1-c2",
+   "g1-c1"
+  ],
+  "answer": "g5-g1",
+  "hint": "Attack the more valuable piece so that it must move, and take what stands behind it.",
+  "explanation": "Rg1+ attacks the king on d1. When it moves away, the queen on c1 is attacked: that is a skewer. After the reply, Rxc1+ wins the queen."
+ }
+]

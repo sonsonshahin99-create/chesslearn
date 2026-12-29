@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from '_icons.html' import icon %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{{ icon('user-plus', 'icon heading-icon') }} Sign up</h1>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="{{ url_for('register') }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_.\-]{3,20}">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="new-password" required minlength="6" aria-describedby="pw-hint">
+    <small id="pw-hint">At least 6 characters.</small><br>
+    <button class="btn primary" type="submit">Sign up</button>
+  </form>
+  <p>Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+</section>
+{% endblock %}

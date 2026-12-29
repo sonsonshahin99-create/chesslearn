@@ -1,0 +1,28 @@
+[
+ {
+  "theme": "Removing the defender",
+  "difficulty": 3,
+  "type": "sequence",
+  "fen": "7k/p7/4n3/p1B5/1P2P2K/1r2R3/8/8 b - - 0 1",
+  "solution": [
+   "e6-c5",
+   "e3-b3",
+   "c5-b3"
+  ],
+  "answer": "e6-c5",
+  "hint": "One enemy piece is doing a job: protecting something. Take it away.",
+  "explanation": "Nxc5 takes the bishop that protects the rook on e3. Once the defender is gone, the rook on b3 wins the rook. After the reply, Nxb3 wins the rook."
+ },
+ {
+  "theme": "Removing the defender",
+  "difficulty": 3,
+  "type": "sequence",
+  "fen": "8/8/4nP2/3R4/k4N2/3rP3/8/6K1 b - - 0 1",
+  "solution": [
+   "e6-f4"
+  ],
+  "answer": "e6-f4",
+  "hint": "One enemy piece is doing a job: protecting something. Take it away.",
+  "explanation": "Nxf4 takes the knight that protects the rook on d5. Once the defender is gone, the rook on d3 wins the rook."
+ }
+]

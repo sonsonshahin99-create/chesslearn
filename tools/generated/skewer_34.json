@@ -1,0 +1,30 @@
+[
+ {
+  "theme": "Skewer",
+  "difficulty": 2,
+  "type": "sequence",
+  "fen": "2k5/6r1/8/8/8/8/1Q2K3/8 b - - 0 1",
+  "solution": [
+   "g7-g2",
+   "e2-d3",
+   "g2-b2"
+  ],
+  "answer": "g7-g2",
+  "hint": "Attack the more valuable piece so that it must move, and take what stands behind it.",
+  "explanation": "Rg2+ attacks the king on e2. When it moves away, the queen on b2 is attacked: that is a skewer. After the reply, Rxb2 wins the queen."
+ },
+ {
+  "theme": "Skewer",
+  "difficulty": 2,
+  "type": "sequence",
+  "fen": "8/8/4k2b/7P/2R5/8/4P3/K7 w - - 0 1",
+  "solution": [
+   "c4-c6",
+   "e6-d7",
+   "c6-h6"
+  ],
+  "answer": "c4-c6",
+  "hint": "Attack the more valuable piece so that it must move, and take what stands behind it.",
+  "explanation": "Rc6+ attacks the king on e6. When it moves away, the bishop on h6 is attacked: that is a skewer. After the reply, Rxh6 wins the bishop."
+ }
+]

@@ -1,0 +1,152 @@
+// Adds lessons 6-12 to data/lessons.json. Positions that come from a move list are built with chess.js,
+// so a typo in a FEN is impossible; tests/verify_content.mjs then re-checks every exercise.
+import { Chess } from '../static/js/vendor/chess.js';
+import { readFileSync, writeFileSync } from 'node:fs';
+const path = new URL('../data/lessons.json', import.meta.url);
+const base = JSON.parse(readFileSync(path)).slice(0, 5); // keep the first five lessons untouched
+
+const after = (sans) => { const g = new Chess(); for (const s of sans.split(' ')) g.move(s); return g.fen(); };
+const step = (text, fen, highlight, task) => ({ text, fen, highlight, ...(task ? { task } : {}) });
+const task = (expect, success, hint) => ({ expect, success, hint });
+
+const lessons = [
+{
+  id: 'piece-values', title: 'Piece values and good trades', level: 'Beginner', minutes: 10,
+  summary: 'What each piece is worth, and how to decide whether a trade helps you.',
+  steps: [
+    step('Every piece has an approximate value in **pawns**: pawn = 1, knight = 3, bishop = 3, rook = 5, queen = 9. The king cannot be traded, because losing it loses the game. These numbers are a guide, not a law, but they tell you whether a trade is good. Giving up less than you win is a good trade.',
+      'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', ['a1', 'b1', 'c1', 'd1']),
+    step('Capture the biggest prize with the smallest piece. Black\'s queen (9) stands on d5, and your pawn (1) attacks it. Take it with the pawn.',
+      '4k3/8/8/3q4/4P3/8/8/4K3 w - - 0 1', ['e4', 'd5'],
+      task(['e4-d5'], 'A pawn took a queen: you won 8 points of material.', 'Capture diagonally with the pawn on e4.')),
+    step('Before you capture, ask: **is the piece protected?** Here the pawn on d5 is protected by the pawn on c6, so Qxd5 would lose your queen (9) for a pawn (1). The black knight on g5 is **undefended**. Take that one instead.',
+      '4k3/8/2p5/3p2n1/8/8/3Q4/4K3 w - - 0 1', ['d2', 'g5', 'd5'],
+      task(['d2-g5'], 'The knight was free, and it gave check as well.', 'Move the queen diagonally from d2 to g5.')),
+    step('**Winning the exchange** means winning a rook (5) for a bishop or knight (3). The black rook on d5 is protected by the pawn on e6, but that is fine: take it with your bishop. You give 3 and win 5.',
+      '4k3/8/4p3/3r4/8/1B6/8/4K3 w - - 0 1', ['b3', 'd5', 'e6'],
+      task(['b3-d5'], 'Bxd5 exd5: you traded a bishop (3) for a rook (5), a gain of 2 points.', 'The bishop on b3 sees d5 along the diagonal.')),
+    step('Material is only a means to an end. The best trade of all is **checkmate**, which is worth the whole game. Black\'s king is stuck behind its own pawns. Finish it with the rook.',
+      '6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1', ['a1', 'a8'],
+      task(['a1-a8'], 'Checkmate! The back rank is covered by Black\'s own pawns.', 'Move the rook to the eighth rank.')),
+  ],
+},
+{
+  id: 'attack-defend', title: 'Attacking and defending pieces', level: 'Beginner', minutes: 12,
+  summary: 'Counting attackers and defenders, and not leaving pieces hanging.',
+  steps: [
+    step('A piece is **attacked** when an enemy piece could capture it, and **defended** (protected) when you could recapture. A piece that is attacked and not defended is **hanging**. Each move, check both your pieces and your opponent\'s for hanging pieces. Black\'s pawn on e5 is attacked by your knight and defended by nothing. Capture it.',
+      '4k3/8/8/4p3/8/5N2/8/4K3 w - - 0 1', ['f3', 'e5'],
+      task(['f3-e5'], 'A free pawn. Always look for undefended pieces.', 'The knight on f3 jumps to e5.')),
+    step('Your knight on e4 is attacked by the bishop on b7 and nothing protects it. You can **defend it with a pawn**: push the pawn from d2 to d3, so that after Bxe4 you recapture with dxe4.',
+      '6k1/1b6/8/8/4N3/8/3P4/4K3 w - - 0 1', ['b7', 'e4', 'd3'],
+      task(['d2-d3'], 'Now Bxe4 dxe4 is just an even trade of a bishop for a knight.', 'Move the d-pawn one square forward.')),
+    step('You can also **attack with a less valuable piece**, which forces the enemy to move. Black\'s rook on d5 is in the middle of the board. Attack it with a pawn.',
+      '4k3/8/8/3r4/8/8/4P3/4K3 w - - 0 1', ['e2', 'e4', 'd5'],
+      task(['e2-e4'], 'The pawn attacks the rook. The rook is worth much more, so it has to run away.', 'Advance the e-pawn two squares.')),
+    step('When a square is attacked more times than it is defended, you win material by capturing. Here Black\'s e5 pawn is defended once (by the pawn on f6), and you attack it twice (pawn on d4, knight on f3). Start with the pawn: dxe5 fxe5 Nxe5 wins a pawn.',
+      '4k3/8/5p2/4p3/3P4/5N2/8/4K3 w - - 0 1', ['d4', 'f3', 'e5', 'f6'],
+      task(['d4-e5'], 'Right. Capture with the least valuable attacker first.', 'Capture with the pawn from d4.')),
+    step('Summary: before every move, ask three questions. **What does my opponent threaten? Is any of my pieces hanging? Can I capture something that is not defended?** Most beginner games are decided by hanging pieces.',
+      '4k3/8/8/8/8/8/8/4K3 w - - 0 1', []),
+  ],
+},
+{
+  id: 'advanced-tactics', title: 'Discovered attacks and removing the defender', level: 'Intermediate', minutes: 15,
+  summary: 'Three tactical ideas that win material: discovered attack, double check, removing the defender.',
+  steps: [
+    step('A **discovered attack** happens when you move one piece and uncover an attack by another piece behind it. The moved piece can make its own threat at the same time, so the opponent cannot answer both. Here the white bishop on e4 stands in front of the rook on e1. Move the bishop to a square where it attacks the queen on a4: the rook gives check and then you take the queen.',
+      '4k3/8/8/8/q3B3/8/8/4RK2 w - - 0 1', ['e4', 'e1', 'a4', 'c2'],
+      task(['e4-c2', 'e4-c6'], 'The bishop uncovered check from the rook and attacks the queen. Black must answer the check, then you capture the queen.', 'Retreat the bishop to c2: from there it attacks the queen along the diagonal.')),
+    step('A **double check** is a check from two pieces at once. Blocking or capturing cannot stop two checks, so the king must move. Your knight on e4 stands in front of the rook. Jump to d6: knight and rook both give check, and the knight also attacks the queen on b7.',
+      '4k3/1q6/8/8/4N3/8/8/4R1K1 w - - 0 1', ['e4', 'd6', 'e1', 'b7'],
+      task(['e4-d6'], 'Double check! The king moved and Nxb7 wins the queen.', 'The knight goes from e4 to d6.')),
+    step('**Removing the defender**: if a piece is protected, capture or chase away the piece that protects it. Black\'s rook on d8 is attacked by your rook but protected by the knight on f7, so Rxd8 Nxd8 only trades. Instead, capture the defender with check: after Bxf7+ Kxf7, the rook on d8 has lost its protector and Rxd8 wins it.',
+      '3r2k1/5npp/8/7B/8/8/5PPP/3R2K1 w - - 0 1', ['d1', 'd8', 'f7', 'h5'],
+      task(['h5-f7'], 'Bxf7+ removed the defender. After Kxf7 you play Rxd8 and win a whole rook.', 'The bishop on h5 captures the knight on f7.')),
+  ],
+},
+{
+  id: 'pawns-endgames', title: 'Pawn structure and endgame basics', level: 'Intermediate', minutes: 12,
+  summary: 'Doubled, isolated and passed pawns, the active king and the rook behind the pawn.',
+  steps: [
+    step('Pawns cannot move backwards, so their structure decides the character of the game. A **doubled pawn** (two on one file), an **isolated pawn** (no friendly pawn on a neighbouring file) and a **backward pawn** are usually weaknesses. A **passed pawn** has no enemy pawn in front of it or on the neighbouring files, and is a strength. White has doubled c-pawns and an isolated h-pawn here.',
+      '4k3/pp3p2/8/8/8/2P5/PPP4P/4K3 w - - 0 1', ['c2', 'c3', 'h2']),
+    step('A passed pawn wants to run. White\'s d5 pawn is passed and the black king is far away. Push it.',
+      '8/8/8/3P4/8/8/6k1/4K3 w - - 0 1', ['d5', 'd6'],
+      task(['d5-d6'], 'Passed pawns must be pushed, because they tie down the enemy king.', 'Move the pawn one square forward.')),
+    step('In the endgame the king stops hiding and becomes a fighter. With few pieces left there is no danger of mate, so **bring your king to the centre**. Move the king from f2 towards the pawns.',
+      '8/pp3k2/8/8/8/8/PP3K2/8 w - - 0 1', ['f2', 'e3']
+      , task(['f2-e3'], 'The king is active now and heads for the black pawns.', 'Step diagonally forward and to the left.')),
+    step('**Rooks belong behind passed pawns**, yours or your opponent\'s. From behind, the rook supports the pawn all the way to promotion. Put the rook behind the e5 pawn.',
+      '8/6k1/8/4P3/8/8/8/R5K1 w - - 0 1', ['a1', 'e1', 'e5'],
+      task(['a1-e1'], 'Rook behind the passed pawn: the classic set-up.', 'Move the rook along the first rank to the e-file.')),
+  ],
+},
+{
+  id: 'king-pawn-endings', title: 'King and pawn endings: key squares', level: 'Intermediate', minutes: 15,
+  summary: 'How to win (or hold) king and pawn against king, with the exact answers checked by a solver.',
+  steps: [
+    step('King and pawn against king is the foundation of all endgames. The pawn alone cannot win: it needs its king in front. The **key squares** are the squares where your king, once there, wins by force. For a pawn on e4 they are d6, e6 and f6. Take one with your king.',
+      '4k3/8/8/3K4/4P3/8/8/8 w - - 0 1', ['d6', 'e6', 'f6', 'e4'],
+      task(['d5-d6', 'd5-e6'], 'You reached a key square. From here White wins whatever Black does.', 'Move the king up one rank, to d6 or e6.')),
+    step('**Opposition**: the kings face each other with one square between them, and the side that does *not* have to move holds the opposition. With the king in front of the pawn on the sixth rank you win even against the best defence. White to move: step aside to keep control, and the pawn will go forward.',
+      '3k4/8/3K4/3P4/8/8/8/8 w - - 0 1', ['d6', 'd8', 'd5'],
+      task(['d6-e6', 'd6-c6'], 'Correct. Retreating or going to e5 or c5 would only draw.', 'Move the king sideways, to e6 or c6.')),
+    step('**Do not rush the pawn.** White wins this ending only by bringing the king first. The natural e5 lets the black king catch up and draws. Instead, bring the king towards the pawn.',
+      '8/8/k7/8/4P3/8/8/4K3 w - - 0 1', ['e1', 'e2', 'e4'],
+      task(['e1-d2', 'e1-e2', 'e1-f2'], 'Right: the king walks up behind the pawn and helps it forward.', 'Move the king up one rank. Not the pawn!')),
+    step('With the king in the **wrong place** there is nothing to do. Black\'s king is on the key square in front of the pawn here, and White cannot make progress. When you are defending, put your king in front of the pawn. The position is a draw whatever White tries.',
+      '8/8/8/4k3/8/4K3/4P3/8 w - - 0 1', ['e5', 'e3', 'e2']),
+    step('A pawn on the edge (a **rook pawn**) is special: the defender only has to reach the corner. With Black\'s king on a8 this position is a draw even though White is a pawn up, because the king has no path to the key squares.',
+      'k7/8/1K6/P7/8/8/8/8 w - - 0 1', ['a8', 'a5', 'b6']),
+    step('Finally, the **rule of the square**: draw a square from the pawn to its promotion square. If the enemy king can step inside the square, it catches the pawn. Here the black king on g7 is inside the square of the e4 pawn, and the pawn alone cannot win.',
+      '8/6k1/8/8/4P3/8/8/K7 w - - 0 1', ['e4', 'e8', 'g7']),
+  ],
+},
+{
+  id: 'opening-traps', title: 'Opening traps (and how to avoid them)', level: 'Intermediate', minutes: 12,
+  summary: 'Fool\'s mate, Scholar\'s mate, Legal\'s mate and the Elephant trap: learn to play them and to avoid them.',
+  steps: [
+    step('The fastest checkmate in chess is the **Fool\'s Mate**. White has played f3 and g4, opening the diagonal to the king. Black to move: deliver mate.',
+      after('f3 e5 g4'), ['d8', 'h4'],
+      task(['d8-h4'], 'Qh4# is checkmate in two moves. Never open the king\'s diagonal for no reason.', 'The queen goes from d8 to h4.')),
+    step('**Scholar\'s Mate** is the white attack with Qh5 and Bc4 against f7. If Black does not defend, Qxf7# wins. Here Black blundered with Nf6 and White to move can finish the game.',
+      after('e4 e5 Bc4 Nc6 Qh5 Nf6'), ['h5', 'f7', 'c4'],
+      task(['h5-f7'], 'Qxf7# is mate: the bishop on c4 supports the queen.', 'Capture on f7 with the queen.')),
+    step('To defend against the Scholar\'s Mate, answer Qh5 with **Nf6**, which attacks the queen and guards f7 indirectly. Black to move: play it.',
+      after('e4 e5 Bc4 Nc6 Qh5'), ['g8', 'f6', 'h5'],
+      task(['g8-f6'], 'Now the queen must move, and White has lost time.', 'Develop the knight from g8 to f6.')),
+    step('**Legal\'s mate** is a trap with a queen sacrifice. Black\'s bishop pins the knight on f3, and White (to move) ignores it: Nxe5! If Black takes the queen, Bxf7+ and Nd5 checkmate follow. Play the knight capture.',
+      after('e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6'), ['f3', 'e5', 'g4', 'd1'],
+      task(['f3-e5'], 'Nxe5! The queen is bait: Bxd1 is answered by Bxf7+ Ke7 Nd5#.', 'Take the pawn on e5 with the knight.')),
+    step('Black took the queen. Now continue the combination with the bishop check.',
+      after('e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1'), ['c4', 'f7', 'e8'],
+      task(['c4-f7'], 'Bxf7+ and the black king must go to e7, where Nd5 is checkmate.', 'The bishop captures on f7 with check.')),
+    step('The **Elephant Trap**: after 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.cxd5 exd5, White may grab the d5 pawn with 6.Nxd5?. Black replies Nxd5! (knight takes knight), and if 7.Bxd8, then Bb4+ followed by Kxd8 wins a piece. Play the first black move.',
+      after('d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5'), ['f6', 'd5'],
+      task(['f6-d5'], 'Nxd5! The bishop on g5 now pins nothing, and the trap is set.', 'Capture on d5 with the knight from f6.')),
+  ],
+},
+{
+  id: 'middlegame-plans', title: 'Middlegame plans and a review', level: 'Intermediate', minutes: 12,
+  summary: 'How to choose a plan: safety, open files, tactics first, and a checklist you can use in every game.',
+  steps: [
+    step('A good plan answers four questions in order. **1. Is my king safe?** **2. Are all my pieces active?** **3. Is there a tactic (mine or my opponent\'s)?** **4. Where is the weakness I can attack?** Here White has developed the pieces. The first priority is king safety: castle.',
+      'r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4', ['e1', 'g1', 'h1'],
+      task(['e1-g1'], 'The king is safe and the rook is ready to join the game.', 'Castle kingside: move the king two squares.')),
+    step('Rooks love **open files** (files with no pawns). The e-file is open here. Place the rook there: it gives check as well.',
+      '4k3/pp3ppp/8/8/8/8/PP3PPP/R5K1 w - - 0 1', ['a1', 'e1', 'e8'],
+      task(['a1-e1'], 'The rook controls the only open file and drives the king back.', 'Move the rook along the first rank to e1.')),
+    step('**Look for tactics before you plan.** A knight fork can win material in one move. Black\'s king on e8 and rook on a8 are both on squares a knight can attack from c7. Play it.',
+      'r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1', ['d5', 'c7', 'e8', 'a8'],
+      task(['d5-c7'], 'Nc7+ forks the king and the rook. The king must move and Nxa8 wins the rook.', 'The knight jumps from d5 to c7 with check.')),
+    step('When you are ahead in material, **trade pieces** (not pawns): every trade makes the extra material count for more. White has an extra rook (two rooks against one). Trade a pair of rooks.',
+      '3r2k1/5ppp/8/8/8/8/5PPP/3RR1K1 w - - 0 1', ['d1', 'd8'],
+      task(['d1-d8'], 'Rxd8+ Rxd8 leaves White a rook up with fewer pieces to worry about. Every trade brings the win closer.', 'Capture the rook on d8.')),
+    step('Review checklist for every move: **king safety, piece activity, hanging pieces, the opponent\'s last move, then your plan.** You now know the rules, the basic tactics, the basic mates, the endgames and the traps. Time to play against the computer and test it.',
+      'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', []),
+  ],
+},
+];
+writeFileSync(path, JSON.stringify([...base, ...lessons], null, 2) + '\n');
+console.log('lessons:', base.length + lessons.length);
