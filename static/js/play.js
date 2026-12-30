@@ -219,7 +219,11 @@ function showReview(ply) {
   $('review-label').textContent = reviewPly === null ? 'Live position' : `Reviewing move ${ply}`;
 }
 
-$('new').addEventListener('click', newGame);
+$('new').addEventListener('click', () => {
+  newGame();
+  document.querySelector('.new-game-panel').open = false;
+  if (window.matchMedia('(max-width: 1000px)').matches) window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 $('flip').addEventListener('click', () => board.flip());
 $('undo').addEventListener('click', () => {
   if (thinking || over) return;

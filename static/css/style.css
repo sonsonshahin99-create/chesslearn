@@ -1100,3 +1100,21 @@ form .btn {
 .plist-item .meta{white-space:nowrap;font-size:.8rem;color:var(--muted)}
 [hidden]{display:none !important}
 .move-feedback{display:flex;align-items:center;gap:.65rem;margin:.5rem 0;padding:.65rem .75rem;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--accent-soft);font-size:.9rem;min-height:2.5rem}.move-feedback>span:last-child{display:grid;gap:.15rem}.move-feedback small{color:var(--muted);line-height:1.35}.feedback-badge{display:grid;place-items:center;min-width:2.35rem;height:2.35rem;border-radius:8px;background:var(--accent);color:#102018;font-weight:850;font-size:1rem}.annotation-xx{border-left-color:#e05b5b}.annotation-xx .feedback-badge{background:#e05b5b;color:white}.annotation-guide{margin-top:.7rem;font-size:.88rem}.annotation-guide summary{cursor:pointer;color:var(--muted)}.annotation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .7rem;padding:.55rem 0;color:var(--muted)}.annotation-grid b{display:inline-block;min-width:1.8rem;color:var(--accent)}
+
+@media (max-width:1000px){
+  .two-col{display:block}
+  .page-heading{display:none}
+  .board-column{position:sticky;top:3.9rem;z-index:5;background:var(--bg);padding:.25rem 0 .35rem;gap:.4rem;margin-inline:-.2rem}
+  .eval-bar{flex:0 0 8px;border-radius:4px}
+  .player-bar{margin:.2rem 0;padding:.3rem .55rem;border-radius:10px}
+  .player-bar .avatar{font-size:1.1rem}
+  .player-bar strong{font-size:.95rem}
+  .player-bar .clock{padding:.15rem .45rem;font-size:.9rem}
+  .two-col>.panel{margin-top:.6rem;padding:.8rem}
+  .panel .note{display:none}
+  .move-nav .btn{min-width:2.8rem;min-height:2.8rem}
+  .actions .btn{min-height:2.6rem;flex:1 1 30%;font-size:.85rem;padding:.4rem .5rem;white-space:nowrap}
+  .move-nav{margin:.3rem 0}
+  .movebox{max-height:9rem;overflow-y:auto}
+  .new-game-panel{margin-bottom:.5rem}
+}

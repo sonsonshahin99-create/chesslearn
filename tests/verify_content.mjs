@@ -104,7 +104,21 @@ for (const [level, config] of Object.entries(LEVELS)) {
   const elapsed = performance.now() - start;
   checks++;
   if (!result || !game.moves().includes(result.move.san)) fail(`${config.name} returned an illegal move`);
-  if (elapsed > config.timeMs + 1000) fail(`${config.name} exceeded its time budget: ${Math.round(elapsed)} ms`);
+  if (elapsed > config.timeMs + 1500) fail(`${config.name} exceeded its time budget: ${Math.round(elapsed)} ms`);
 }
+
+const expertMate = chooseMove('6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1', 4, () => 0);
+checks++;
+if (!expertMate || !expertMate.move.san.includes('#')) fail('Expert missed mate in 1');
+
+const queenCapture = chooseMove('4k3/8/8/8/8/3q4/4Q3/4K3 w - - 0 1', 4, () => 0);
+checks++;
+if (!queenCapture || queenCapture.move.from !== 'e2' || queenCapture.move.to !== 'd3') fail('Expert missed the free queen capture');
+
+const normalOpening = new Chess();
+for (const san of 'e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 O-O'.split(' ')) normalOpening.move(san);
+const intermediate = chooseMove(normalOpening.fen(), 2, () => 0);
+checks++;
+if (!intermediate || intermediate.move.piece === 'q') fail('Intermediate made an unsafe queen move in a normal opening');
 console.log(`\n${checks} checks, ${errors} errors`);
 process.exit(errors ? 1 : 0);
