@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 - Stronger AI and Play polish
+* Increased AI search strength with deeper levels, an opening book, MVV-LVA/PV/killer/history ordering, null-move pruning, late-move reductions, check extensions and richer positional evaluation.
+* Added stronger Play-page review tools: captured-piece icons, material advantage, move highlighting, evaluation labels and strength hints.
+* Added responsive phone layout refinements, touch drag-and-drop with promotion support, loading states, long-lived static caching and a first-visit welcome card.
+* Added deployment and self-play smoke-test tooling; lessons and puzzles remain unchanged.
+
 ## 2026-12-28 - More content and a better puzzle page
 * Lessons 6-12 added (12 in total); the original five are unchanged.
 * Puzzles grew from 17 to 81, in 11 themes; every puzzle is checked by the engine. Two original puzzles (p14 and p17) did not

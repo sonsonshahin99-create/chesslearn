@@ -31,7 +31,7 @@ The included `render.yaml` configures a free Python web service. Connect this re
 | Interactive chessboard (click to move, legal-move dots, promotion dialog, keyboard navigation) | `static/js/board.js` |
 | 12 lessons (board and pieces, special rules, tactics, openings, checkmates, piece values, attack and defence, discovered attacks, pawn structure, king and pawn endings, opening traps, middlegame plans) with exercises | `data/lessons.json`, `static/js/lesson.js` |
 | 81 puzzles in 11 themes with theme/level filters, a random button and multi-move solutions; every one is checked by the engine | `data/puzzles.json`, `static/js/puzzles.js` |
-| AI opponent, 4 levels: worker-backed iterative deepening, time limits, alpha-beta, transposition table, quiescence and move ordering | `static/js/ai.js` |
+| AI opponent, 4 levels: worker-backed iterative deepening, time limits, alpha-beta, transposition table, quiescence, opening book, pruning, heuristics and move ordering | `static/js/ai.js`, `static/js/ai-worker.js` |
 | Accounts and progress tracking (Flask + SQLite, hashed passwords, CSRF protection) | `app.py`, `schema.sql` |
 
 ### Modern UI refresh
@@ -103,7 +103,7 @@ The alternative Classic piece style uses Unicode chess glyphs and contains no th
 
 ## Limitations (good material for the thesis conclusion)
 
-* The AI has no opening book or Stockfish integration; it is a teaching opponent, not a tournament engine.
+* The AI has no Stockfish integration; it is a teaching opponent, not a tournament engine.
 * Puzzles and lessons are a fixed starter set, not a date-based daily puzzle service.
 * Clocks, post-game review, ratings, streaks and badges are future work.
 * The development server of Flask is used; production use needs a WSGI server (for example gunicorn or waitress).

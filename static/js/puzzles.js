@@ -1,5 +1,5 @@
 import { Chess } from './vendor/chess.js';
-import { ChessBoard } from './board.js';
+import { ChessBoard } from './board.js?v=20261230';
 import { mateMoves, stubbornReply } from './ai.js';
 import { api, loggedIn, record } from './common.js';
 
@@ -12,7 +12,10 @@ const filters = { theme: 'all', level: 'all', unsolved: false };
 const board = new ChessBoard($('board'), { game, onAttempt });
 
 async function init() {
+  const wakeTimer = setTimeout(() => { $('feedback').textContent = 'Waking up the server...'; }, 2000);
   puzzles = (await api('/api/puzzles')).data || [];
+  clearTimeout(wakeTimer);
+  $('board').classList.remove('loading-skeleton');
   await refreshProgress();
   buildFilters();
   const hash = location.hash.slice(1);

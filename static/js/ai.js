@@ -48,7 +48,8 @@ export function evaluate(game) {
   const pawns = { w: Array(8).fill(0), b: Array(8).fill(0) };
   const pawnRows = { w: [], b: [] };
   const pieces = { w: 0, b: 0, bishops: { w: 0, b: 0 }, kings: {} };
-  let phase = 0;
+  const phase = board.flat().filter((piece) => piece && piece.type !== 'p' && piece.type !== 'k')
+    .reduce((sum, piece) => sum + (piece.type === 'q' ? 4 : 2), 0);
   for (let r = 0; r < 8; r++) {
     for (let f = 0; f < 8; f++) {
       const sq = board[r][f];
@@ -58,7 +59,6 @@ export function evaluate(game) {
       const table = sq.type === 'k' && endgame ? KING_ENDGAME : PST[sq.type];
       const v = VALUE[sq.type] + table[idx];
       score += sq.color === 'w' ? v : -v;
-      if (sq.type !== 'p' && sq.type !== 'k') phase += sq.type === 'q' ? 4 : 2;
       if (sq.type === 'p') { pawns[sq.color][f]++; pawnRows[sq.color].push({ f, r }); }
       if (sq.type !== 'k') pieces[sq.color]++;
       if (sq.type === 'b') pieces.bishops[sq.color]++;
@@ -220,7 +220,7 @@ export const LEVELS = {
   1: { name: 'Beginner',     depth: 2, slack: 60, timeMs: 400  },
   2: { name: 'Intermediate', depth: 4, slack: 10, timeMs: 1000 },
   3: { name: 'Advanced',     depth: 6, slack: 0,  timeMs: 2500 },
-  4: { name: 'Expert',       depth: 8, slack: 0,  timeMs: 5000 },
+  4: { name: 'Expert',       depth: 8, slack: 0,  timeMs: 4000 },
 };
 
 const OPENING_BOOK = {

@@ -60,7 +60,9 @@ export class ChessBoard {
         b.addEventListener('click', () => this._click(b.dataset.sq));
         b.addEventListener('keydown', (e) => this._key(e, b.dataset.sq));
         b.addEventListener('pointerdown', (e) => this._pointerDown(e, b));
+        b.addEventListener('pointermove', (e) => this._pointerMove(e));
         b.addEventListener('pointerup', (e) => this._pointerUp(e, b));
+        b.addEventListener('pointercancel', () => this._endDrag());
         this.grid.appendChild(b);
       }
     }
@@ -95,6 +97,7 @@ export class ChessBoard {
       for (let c = 0; c < 8; c++) {
         const b = buttons[r * 8 + c];
         const sq = this._nameAt(r, c);
+        this.squares.set(sq, b);
         const file = FILES.indexOf(sq[0]);
         const rank = Number(sq[1]);
         const piece = g ? g.get(sq) : null;
@@ -185,22 +188,59 @@ export class ChessBoard {
   }
 
   _pointerDown(e, button) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (this.movable === null || !this.game) return;
     const piece = this.game.get(button.dataset.sq);
     if (!this._canMove(piece)) return;
     this.dragFrom = button.dataset.sq;
+    this.dragStart = { x: e.clientX, y: e.clientY };
+    this.dragging = false;
     button.setPointerCapture?.(e.pointerId);
     this._click(this.dragFrom);
   }
 
+  _pointerMove(e) {
+    if (!this.dragFrom) return;
+    if (!this.dragging) {
+      const dx = e.clientX - this.dragStart.x, dy = e.clientY - this.dragStart.y;
+      if (Math.hypot(dx, dy) <= 6) return;
+      const source = this.squares.get(this.dragFrom) || this.grid.querySelector(`[data-sq="${this.dragFrom}"]`);
+      const artwork = source?.querySelector('.piece-image, .piece-svg');
+      if (!source || !artwork) return;
+      const size = source.getBoundingClientRect().width * 1.15;
+      this.dragGhost = document.createElement('div');
+      this.dragGhost.className = 'drag-ghost';
+      this.dragGhost.style.width = `${size}px`;
+      this.dragGhost.style.height = `${size}px`;
+      this.dragGhost.appendChild(artwork.cloneNode(true));
+      document.body.appendChild(this.dragGhost);
+      source.classList.add('dragging');
+      this.dragging = true;
+    }
+    this.dragGhost.style.transform = `translate(${e.clientX - this.dragGhost.offsetWidth / 2}px, ${e.clientY - this.dragGhost.offsetHeight / 2}px)`;
+    const under = document.elementFromPoint(e.clientX, e.clientY)?.closest('.sq');
+    this.grid.querySelectorAll('.drop-target').forEach((sq) => sq.classList.remove('drop-target'));
+    if (under && this.targets.some((m) => m.to === under.dataset.sq)) under.classList.add('drop-target');
+    e.preventDefault();
+  }
+
   _pointerUp(e, button) {
     if (!this.dragFrom) return;
-    const from = this.dragFrom; this.dragFrom = null;
-    const to = button.dataset.sq;
-    if (from !== to && this.selected === from) {
-      const target = this.targets.find((m) => m.to === to);
-      if (target) { this.suppressClick = true; this._attempt(target); }
-    }
+    if (!this.dragging) { this._endDrag(); return; }
+    const to = document.elementFromPoint(e.clientX, e.clientY)?.closest('.sq')?.dataset.sq || button.dataset.sq;
+    const target = this.targets.find((m) => m.to === to);
+    this._endDrag();
+    this.suppressClick = true;
+    setTimeout(() => { this.suppressClick = false; }, 0);
+    if (target) this._attempt(target);
+  }
+
+  _endDrag() {
+    this.dragGhost?.remove();
+    this.dragGhost = null;
+    this.grid?.querySelectorAll('.dragging, .drop-target').forEach((sq) => sq.classList.remove('dragging', 'drop-target'));
+    this.dragFrom = null;
+    this.dragging = false;
   }
 
   _key(e, sq) {

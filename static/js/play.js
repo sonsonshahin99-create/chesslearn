@@ -1,11 +1,12 @@
 import { Chess } from './vendor/chess.js';
-import { ChessBoard } from './board.js';
+import { ChessBoard } from './board.js?v=20261230';
 import { chooseMove, analyse, LEVELS, evaluate } from './ai.js';
 import { loggedIn, record, playSound } from './common.js';
 
 const $ = (id) => document.getElementById(id);
 const GLYPH = { p: '\u265F', n: '\u265E', b: '\u265D', r: '\u265C', q: '\u265B' };
 const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9 };
+const STRENGTH = { 1: 800, 2: 1200, 3: 1500, 4: 1800 };
 let game = new Chess(), player = 'w', level = 2, thinking = false, over = false, reported = false;
 let chosenColor = 'w';
 let clocks = { w: 0, b: 0 }, increment = 0, clockOn = false, clockTimer = null, reviewPly = null;
@@ -14,6 +15,7 @@ let worker;
 try { worker = new Worker(new URL('./ai-worker.js', import.meta.url), { type: 'module' }); } catch (_) { worker = null; }
 
 const board = new ChessBoard($('board'), { game, onAttempt });
+$('board').classList.remove('loading-skeleton');
 
 function newGame() {
   level = Number(document.querySelector('input[name="level"]:checked')?.value || 2);
@@ -183,6 +185,7 @@ function update() {
     const annotation = annotations[i + j];
     button.textContent = `${hist[i + j]}${annotation ? ` ${annotation.symbol}` : ''}`;
     button.setAttribute('role', 'listitem');
+    if ((reviewPly !== null && reviewPly === i + j + 1) || (reviewPly === null && i + j === hist.length - 1)) button.classList.add('current');
     if (annotation) button.title = `${annotation.label} — ${annotation.explanation} Best: ${annotation.bestSan}`;
     button.addEventListener('click', () => showReview(i + j + 1)); ol.appendChild(button);
   }
@@ -194,13 +197,23 @@ function update() {
     cap[m.color].push(m.captured);
     score += (m.color === 'w' ? 1 : -1) * VAL[m.captured];
   }
-  const fmt = (arr) => arr.sort((a, b) => VAL[b] - VAL[a]).map((t) => GLYPH[t]).join('');
-  $('cap-w').textContent = fmt(cap.w) || '\u2013';
-  $('cap-b').textContent = fmt(cap.b) || '\u2013';
+  const icon = (type, color) => `<img class="captured-piece" src="/static/pieces/chessnut/${color}${type.toUpperCase()}.svg" alt="${type} captured">`;
+  const fmt = (arr, color) => arr.sort((a, b) => VAL[b] - VAL[a]).map((t) => icon(t, color)).join('');
+  const computerColor = player === 'w' ? 'b' : 'w';
+  $('top-caps').innerHTML = fmt(cap[computerColor], player) + (score * (computerColor === 'w' ? 1 : -1) > 0 ? `<b class="material-adv">+${Math.abs(score)}</b>` : '');
+  $('bottom-caps').innerHTML = fmt(cap[player], computerColor) + (score * (player === 'w' ? 1 : -1) > 0 ? `<b class="material-adv">+${Math.abs(score)}</b>` : '');
   const adv = score === 0 ? 'Material is equal.' : `${score > 0 ? 'White' : 'Black'} is ahead by ${Math.abs(score)}.`;
   $('material').textContent = adv;
   const evalEl = $('eval-fill');
-  if (evalEl) { const cp = Math.max(-900, Math.min(900, evaluate(game))); evalEl.style.height = `${50 + cp / 36}%`; }
+  if (evalEl) {
+    const cp = Math.max(-900, Math.min(900, evaluate(game)));
+    evalEl.style.height = `${50 + cp / 36}%`;
+    const bar = evalEl.parentElement;
+    let number = $('eval-number');
+    if (!number) { number = document.createElement('strong'); number.id = 'eval-number'; bar.appendChild(number); }
+    number.textContent = `${cp >= 0 ? '+' : ''}${(cp / 100).toFixed(1)}`;
+    number.setAttribute('aria-label', `Evaluation ${number.textContent}`);
+  }
   if (!over && !thinking) {
     $('status').textContent = game.turn() === player
       ? (game.inCheck() ? 'Check! Your move.' : 'Your move.')
@@ -217,6 +230,7 @@ function showReview(ply) {
   board.setGame(reviewPly === null ? game : view);
   board.setMovable(reviewPly === null && !over && !thinking && game.turn() === player ? player : null);
   $('review-label').textContent = reviewPly === null ? 'Live position' : `Reviewing move ${ply}`;
+  update();
 }
 
 $('new').addEventListener('click', () => {
@@ -275,3 +289,13 @@ document.querySelectorAll('.colour').forEach((b) => b.addEventListener('click', 
   chosenColor = b.dataset.color;
   document.querySelectorAll('.colour').forEach((x) => x.classList.toggle('selected', x === b));
 }));
+
+document.querySelectorAll('.level-card').forEach((card, index) => {
+  if (!card.querySelector('.strength')) {
+    const strength = document.createElement('em');
+    strength.className = 'strength';
+    strength.textContent = `~${STRENGTH[index + 1]}`;
+    strength.title = 'Approximate playing strength';
+    card.appendChild(strength);
+  }
+});

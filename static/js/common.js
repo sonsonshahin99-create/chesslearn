@@ -96,6 +96,21 @@ export function setupMenu() {
   menu.addEventListener('click', (event) => { if (event.target.closest('a')) close(); });
 }
 
+function setupWelcome() {
+  const overlay = document.getElementById('welcome-overlay');
+  if (!overlay) return;
+  let seen = false;
+  try { seen = localStorage.getItem('chesslearn-welcome-seen') === '1'; } catch (_) { /* storage disabled */ }
+  if (seen) return;
+  overlay.hidden = false;
+  const dismiss = () => {
+    overlay.hidden = true;
+    try { localStorage.setItem('chesslearn-welcome-seen', '1'); } catch (_) { /* storage disabled */ }
+  };
+  document.getElementById('dismiss-welcome')?.addEventListener('click', dismiss);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) dismiss(); });
+}
+
 export function soundsMuted() { return localStorage.getItem('chesslearn-muted') === '1'; }
 export function playSound(kind) {
   if (soundsMuted() || !window.AudioContext) return;
@@ -115,4 +130,5 @@ if (!window.__chessLearnCommonReady) {
   window.__chessLearnCommonReady = true;
   setupPreferences();
   setupMenu();
+  setupWelcome();
 }

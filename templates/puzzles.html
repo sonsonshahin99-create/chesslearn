@@ -14,7 +14,7 @@
     </div>
     <ul id="puzzle-list" class="plist"></ul>
   </aside>
-  <div class="board-wrap"><div id="board"></div></div>
+  <div class="board-wrap"><div id="board" class="loading-skeleton"></div></div>
   <section class="panel" aria-live="polite">
     <h2 id="p-title"></h2>
     <p class="meta" id="p-theme"></p>
@@ -31,4 +31,4 @@
   </section>
 </div>
 {% endblock %}
-{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/puzzles.js') }}?v=20261228-3"></script>{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/puzzles.js') }}?v=20261230-2"></script>{% endblock %}
