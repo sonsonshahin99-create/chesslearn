@@ -1,5 +1,5 @@
 import { Chess } from './vendor/chess.js';
-import { ChessBoard } from './board.js?v=20261231';
+import { ChessBoard } from './board.js?v=20261232';
 import { chooseMove, analyse, LEVELS, evaluate } from './ai.js';
 import { loggedIn, record, playSound } from './common.js';
 

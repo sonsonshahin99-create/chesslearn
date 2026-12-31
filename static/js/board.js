@@ -41,7 +41,22 @@ export class ChessBoard {
     this.suppressClick = false;
     this._build();
     this.render();
+    this._watchBoardSize();
     window.addEventListener('chesslearn-pieces-changed', () => this.render());
+  }
+
+  _watchBoardSize() {
+    const sync = () => {
+      const rect = this.root.getBoundingClientRect();
+      if (rect.width && Math.abs(rect.height - rect.width) > 1) this.root.style.height = `${rect.width}px`;
+    };
+    sync();
+    window.addEventListener('resize', sync);
+    window.addEventListener('orientationchange', sync);
+    if (window.ResizeObserver) {
+      this._boardResizeObserver = new ResizeObserver(sync);
+      this._boardResizeObserver.observe(this.root);
+    }
   }
 
   _build() {
