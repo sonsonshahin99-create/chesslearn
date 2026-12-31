@@ -136,6 +136,7 @@ export class ChessBoard {
 
   _click(sq) {
     if (this.suppressClick) { this.suppressClick = false; return; }
+    if (this.skipClick === sq) { this.skipClick = null; return; }
     this.focusSq = sq;
     if (this.movable === null || !this.game) return;
     const target = this.targets.find((m) => m.to === sq);
@@ -196,7 +197,8 @@ export class ChessBoard {
     this.dragStart = { x: e.clientX, y: e.clientY };
     this.dragging = false;
     button.setPointerCapture?.(e.pointerId);
-    this._click(this.dragFrom);
+    if (this.selected !== this.dragFrom) { this._click(this.dragFrom); this.skipClick = this.dragFrom; }
+    else this.skipClick = null;
   }
 
   _pointerMove(e) {
@@ -226,7 +228,7 @@ export class ChessBoard {
 
   _pointerUp(e, button) {
     if (!this.dragFrom) return;
-    if (!this.dragging) { this._endDrag(); return; }
+    if (!this.dragging) { this.dragFrom = null; return; }
     const to = document.elementFromPoint(e.clientX, e.clientY)?.closest('.sq')?.dataset.sq || button.dataset.sq;
     const target = this.targets.find((m) => m.to === to);
     this._endDrag();
@@ -241,6 +243,7 @@ export class ChessBoard {
     this.grid?.querySelectorAll('.dragging, .drop-target').forEach((sq) => sq.classList.remove('dragging', 'drop-target'));
     this.dragFrom = null;
     this.dragging = false;
+    this.skipClick = null;
   }
 
   _key(e, sq) {

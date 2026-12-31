@@ -1,5 +1,5 @@
 import { Chess } from './vendor/chess.js';
-import { ChessBoard } from './board.js?v=20261230';
+import { ChessBoard } from './board.js?v=20261231';
 import { loggedIn, record, richText } from './common.js';
 
 const lesson = JSON.parse(document.getElementById('lesson-data').textContent);
