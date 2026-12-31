@@ -1180,3 +1180,6 @@ html,body{overflow-x:hidden}
 @supports not (height:100dvh){
   @media (max-width:1000px){.board-stack{width:min(100%,calc(100vh - var(--chrome-h) - 2.5rem))}}
 }
+@media (max-width:1000px){
+  .board-grid .sq{min-height:0}
+}
