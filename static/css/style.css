@@ -1170,3 +1170,13 @@ form .btn {
   .board-stack{width:min(100%,calc(100dvh - 13rem));flex:0 1 auto;min-width:0}
 }
 html,body{overflow-x:hidden}
+
+/* Final phone safety rule: keep the complete board in normal flow. */
+@media (max-width:1000px){
+  .board-column{position:static;top:auto;justify-content:flex-start}
+  .board-stack{width:min(100%,calc(100dvh - var(--chrome-h) - 2.5rem));flex:0 1 auto;min-height:0}
+  .board-stack .board-wrap{flex:0 0 auto;width:100%;aspect-ratio:1/1}
+}
+@supports not (height:100dvh){
+  @media (max-width:1000px){.board-stack{width:min(100%,calc(100vh - var(--chrome-h) - 2.5rem))}}
+}
