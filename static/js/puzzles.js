@@ -1,5 +1,5 @@
 import { Chess } from './vendor/chess.js';
-import { ChessBoard } from './board.js?v=20261232';
+import { ChessBoard } from './board.js?v=20261232-1';
 import { mateMoves, stubbornReply } from './ai.js';
 import { api, loggedIn, record } from './common.js';
 

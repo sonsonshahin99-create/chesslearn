@@ -32,8 +32,11 @@ export function setText(el, text) { el.textContent = text; }
 // intentionally framework-free so they also work on the lesson and puzzle pages.
 export function setupPreferences() {
   const root = document.documentElement;
-  const savedTheme = localStorage.getItem('chesslearn-theme') || 'dark';
-  const savedBoard = localStorage.getItem('chesslearn-board') || 'green';
+  let savedTheme = null;
+  let savedBoard = null;
+  try { savedTheme = localStorage.getItem('chesslearn-theme'); savedBoard = localStorage.getItem('chesslearn-board'); } catch (_) { /* storage disabled */ }
+  if (!savedTheme) savedTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  savedBoard = savedBoard || 'wood';
   root.dataset.theme = savedTheme;
   root.dataset.boardTheme = savedBoard;
   const theme = document.getElementById('theme-toggle');
@@ -47,22 +50,23 @@ export function setupPreferences() {
     icon(theme, savedTheme === 'dark' ? 'sun' : 'moon');
     theme.addEventListener('click', () => {
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next; localStorage.setItem('chesslearn-theme', next);
+      root.dataset.theme = next; try { localStorage.setItem('chesslearn-theme', next); } catch (_) { /* storage disabled */ }
       icon(theme, next === 'dark' ? 'sun' : 'moon');
     });
   }
   if (sound) {
-    const update = () => { const muted = localStorage.getItem('chesslearn-muted') === '1'; icon(sound, muted ? 'volume-x' : 'volume-2'); sound.setAttribute('aria-pressed', String(muted)); };
-    sound.addEventListener('click', () => { localStorage.setItem('chesslearn-muted', localStorage.getItem('chesslearn-muted') === '1' ? '0' : '1'); update(); }); update();
+    const update = () => { let muted = false; try { muted = localStorage.getItem('chesslearn-muted') === '1'; } catch (_) {} icon(sound, muted ? 'volume-x' : 'volume-2'); sound.setAttribute('aria-pressed', String(muted)); };
+    sound.addEventListener('click', () => { try { localStorage.setItem('chesslearn-muted', localStorage.getItem('chesslearn-muted') === '1' ? '0' : '1'); } catch (_) {} update(); }); update();
   }
-  if (board) { board.value = savedBoard; board.addEventListener('change', () => { root.dataset.boardTheme = board.value; localStorage.setItem('chesslearn-board', board.value); }); }
+  if (board) { board.value = savedBoard; board.addEventListener('change', () => { root.dataset.boardTheme = board.value; try { localStorage.setItem('chesslearn-board', board.value); } catch (_) {} }); }
   if (pieces) {
     // Older versions offered an Outline value; migrate it to the new default.
-    pieces.value = localStorage.getItem('chesslearn-pieces') === 'classic' ? 'classic' : 'chessnut';
-    localStorage.setItem('chesslearn-pieces', pieces.value);
+    let savedPieces = null; try { savedPieces = localStorage.getItem('chesslearn-pieces'); } catch (_) {}
+    pieces.value = savedPieces === 'classic' ? 'classic' : 'chessnut';
+    try { localStorage.setItem('chesslearn-pieces', pieces.value); } catch (_) {}
   }
   if (pieces) pieces.addEventListener('change', () => {
-    localStorage.setItem('chesslearn-pieces', pieces.value);
+    try { localStorage.setItem('chesslearn-pieces', pieces.value); } catch (_) {}
     window.dispatchEvent(new Event('chesslearn-pieces-changed'));
   });
 }
@@ -111,7 +115,7 @@ function setupWelcome() {
   overlay.addEventListener('click', (e) => { if (e.target === overlay) dismiss(); });
 }
 
-export function soundsMuted() { return localStorage.getItem('chesslearn-muted') === '1'; }
+export function soundsMuted() { try { return localStorage.getItem('chesslearn-muted') === '1'; } catch (_) { return false; } }
 export function playSound(kind) {
   if (soundsMuted() || !window.AudioContext) return;
   try {

@@ -6,24 +6,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}ChessLearn{% endblock %} - ChessLearn</title>
   <meta name="description" content="Learn chess with lessons, puzzles and computer games.">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=20261232-1">
-  <script type="module" src="{{ url_for('static', filename='js/common.js') }}?v=7"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=20261232-3">
+  <script type="module" src="{{ url_for('static', filename='js/common.js') }}?v=20261232-1"></script>
 </head>
 <body data-logged-in="{{ '1' if current_user else '0' }}" data-username="{{ current_user['username'] if current_user else 'Guest' }}">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="{{ url_for('index') }}">{{ icon('chess-knight', 'icon brand-mark') }} ChessLearn</a>
+    <a class="brand" href="{{ url_for('index') }}">ChessLearn</a>
     <button class="icon-btn menu-toggle" id="menu-toggle" type="button"
             aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
-      {{ icon('menu') }}
+      <span>Menu</span>
     </button>
     <div class="site-menu" id="site-menu">
       <nav aria-label="Main">
         <ul>
-          <li><a href="{{ url_for('learn') }}" {% if request.endpoint in ('learn', 'lesson') %}aria-current="page"{% endif %}>{{ icon('book-open') }}<span>Learn</span></a></li>
-          <li><a href="{{ url_for('puzzles_page') }}" {% if request.endpoint == 'puzzles_page' %}aria-current="page"{% endif %}>{{ icon('puzzle') }}<span>Puzzles</span></a></li>
-          <li><a href="{{ url_for('play') }}" {% if request.endpoint == 'play' %}aria-current="page"{% endif %}>{{ icon('swords') }}<span>Play</span></a></li>
-          <li><a href="{{ url_for('progress_page') }}" {% if request.endpoint == 'progress_page' %}aria-current="page"{% endif %}>{{ icon('chart-no-axes-column') }}<span>Progress</span></a></li>
+          <li><a href="{{ url_for('learn') }}" {% if request.endpoint in ('learn', 'lesson') %}aria-current="page"{% endif %}>Learn</a></li>
+          <li><a href="{{ url_for('puzzles_page') }}" {% if request.endpoint == 'puzzles_page' %}aria-current="page"{% endif %}>Puzzles</a></li>
+          <li><a href="{{ url_for('play') }}" {% if request.endpoint == 'play' %}aria-current="page"{% endif %}>Play</a></li>
+          <li><a href="{{ url_for('progress_page') }}" {% if request.endpoint == 'progress_page' %}aria-current="page"{% endif %}>Progress</a></li>
         </ul>
       </nav>
       <div class="account">

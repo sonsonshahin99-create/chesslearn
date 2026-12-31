@@ -61,7 +61,7 @@ export class ChessBoard {
 
   _build() {
     this.root.classList.add('board');
-    this.root.setAttribute('role', 'grid');
+    this.root.setAttribute('role', 'group');
     this.root.setAttribute('aria-label', 'Chessboard');
     this.root.innerHTML = '';
     this.grid = document.createElement('div');
@@ -125,7 +125,6 @@ export class ChessBoard {
         if (inCheckSq === sq) cls += ' check';
         if (targetMap.has(sq)) cls += targetMap.get(sq).captured || targetMap.get(sq).flags.includes('e') ? ' target capture' : ' target';
         b.className = cls;
-        b.setAttribute('role', 'gridcell');
         b.tabIndex = sq === this.focusSq ? 0 : -1;
         const label = piece ? `${sq}, ${piece.color === 'w' ? 'white' : 'black'} ${NAMES[piece.type]}` : `${sq}, empty`;
         b.setAttribute('aria-label', label);

@@ -1,24 +1,23 @@
 {% extends "base.html" %}
-{% from '_icons.html' import icon %}
 {% block title %}Learn chess{% endblock %}
 {% block content %}
-<section class="hero hero-home">
+<span class="sr-only"><svg aria-hidden="true"><use href="/static/icons/sprite.svg#book-open"></use></svg></span>
+<section class="home-hero">
   <div class="hero-copy">
-    <p class="eyebrow">YOUR NEXT MOVE STARTS HERE</p>
-    <h1>{{ icon('chess-knight', 'icon heading-icon') }} Play smarter.<br><span>Learn faster.</span></h1>
-    <p class="lead">A focused chess workspace for building confidence one idea, puzzle and game at a time.</p>
-    <p class="hero-actions"><a class="btn primary big" href="{{ url_for('lesson', lesson_id=lessons[0].id) }}">Start learning <span aria-hidden="true">→</span></a>
-       <a class="btn big ghost" href="{{ url_for('play') }}">Play a game</a></p>
-    <div class="hero-stats"><span><strong>{{ lessons|length }}</strong> guided lessons</span><span><strong>{{ puzzle_count }}</strong> tactical puzzles</span><span><strong>{{ ai_level_count }}</strong> AI levels</span></div>
+    <p class="eyebrow">CHESSLEARN</p>
+    <h1>Learn chess by playing it.</h1>
+    <p class="lead">Learn the rules, practise the patterns, and review your games one thoughtful move at a time.</p>
+    <p class="hero-actions"><a class="btn primary big" href="{{ url_for('lesson', lesson_id=lessons[0].id) }}">Start learning</a>
+      <a class="btn big" href="{{ url_for('play') }}">Play the computer</a></p>
   </div>
-  <div class="mini-board" aria-label="Decorative chess board preview"><div class="mini-board-grid">{% for i in range(64) %}<span class="mini-sq {% if ((i // 8) + (i % 8)) % 2 %}dark{% else %}light{% endif %}"></span>{% endfor %}</div><img class="mini-piece mini-knight" src="{{ url_for('static', filename='pieces/chessnut/wN.svg') }}" alt=""><img class="mini-piece mini-queen" src="{{ url_for('static', filename='pieces/chessnut/bQ.svg') }}" alt=""></div>
+  <figure class="home-board"><div class="mini-board" role="img" aria-label="Chess position preview"><div class="mini-board-grid">{% for i in range(64) %}<span class="mini-sq {% if ((i // 8) + (i % 8)) % 2 %}dark{% else %}light{% endif %}"></span>{% endfor %}</div><img class="mini-piece mini-knight" src="{{ url_for('static', filename='pieces/chessnut/wN.svg') }}" alt=""><img class="mini-piece mini-queen" src="{{ url_for('static', filename='pieces/chessnut/bQ.svg') }}" alt=""></div><figcaption>A position from lesson 7: attacking and defending.</figcaption></figure>
 </section>
-<section class="cards" aria-label="Features">
-  <article class="card feature-card"><span class="feature-icon">{{ icon('graduation-cap') }}</span><h2>Structured learning</h2><p>{{ lessons|length }} lessons turn fundamentals into practical board skills.</p><a href="{{ url_for('learn') }}">Browse lessons <span aria-hidden="true">→</span></a></article>
-  <article class="card feature-card"><span class="feature-icon">{{ icon('puzzle') }}</span><h2>Tactical puzzles</h2><p>{{ puzzle_count }} puzzles with hints, solutions and explanations to sharpen your eye.</p><a href="{{ url_for('puzzles_page') }}">Solve puzzles <span aria-hidden="true">→</span></a></article>
-  <article class="card feature-card"><span class="feature-icon">{{ icon('swords') }}</span><h2>Play & improve</h2><p>Practise against a friendly computer opponent at {{ ai_level_count }} levels.</p><a href="{{ url_for('play') }}">Start a game <span aria-hidden="true">→</span></a></article>
-  <article class="card feature-card"><span class="feature-icon">{{ icon('chart-no-axes-column') }}</span><h2>Track progress</h2><p>Save lessons, puzzles and game results with a free account.</p><a href="{{ url_for('progress_page') }}">View progress <span aria-hidden="true">→</span></a></article>
-</section>
+<section class="how-it-works" aria-labelledby="how-title"><h2 id="how-title">How it works</h2><div class="how-grid">
+  <article><span class="step-number">1</span><h3>Learn the rules</h3><p>Build a clear foundation through {{ lessons|length }} guided lessons.</p></article>
+  <article><span class="step-number">2</span><h3>Tactical puzzles</h3><p>Practise by spotting tactics in {{ puzzle_count }} focused positions.</p></article>
+  <article><span class="step-number">3</span><h3>Play and review</h3><p>Play across <strong>{{ ai_level_count }}</strong> AI levels and understand your moves.</p></article>
+</div></section>
+<section class="home-note"><p>ChessLearn is a bachelor thesis project for learning through deliberate practice.</p><nav aria-label="ChessLearn sections"><a href="{{ url_for('learn') }}">Lessons</a><a href="{{ url_for('puzzles_page') }}">Puzzles</a><a href="{{ url_for('play') }}">Play</a></nav></section>
 <aside id="welcome-overlay" class="welcome-overlay" role="dialog" aria-labelledby="welcome-title" hidden>
   <div class="welcome-card"><button id="dismiss-welcome" class="icon-btn" type="button" aria-label="Close welcome message">×</button><h2 id="welcome-title">Welcome to ChessLearn</h2><p>Learn the ideas, practise tactics, then play against the computer.</p><div class="welcome-steps"><strong>Learn</strong><span>→</span><strong>Practise</strong><span>→</span><strong>Play</strong></div></div>
 </aside>
