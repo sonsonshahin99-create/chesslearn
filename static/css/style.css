@@ -1146,3 +1146,27 @@ form .btn {
 .welcome-overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:1rem;background:rgba(0,0,0,.62)}
 .welcome-card{position:relative;max-width:28rem;padding:2rem;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .welcome-card .icon-btn{position:absolute;right:.7rem;top:.7rem}.welcome-steps{display:flex;justify-content:space-between;align-items:center;margin-top:1.2rem;color:var(--accent);font-size:1.05rem}
+
+/* Height-aware Play board sizing for short and narrow viewports. */
+:root{--chrome-h:11.5rem}
+@media (max-width:1000px){
+  .board-stack{width:min(100%,calc(100dvh - var(--chrome-h)));margin-inline:auto;flex:0 1 auto}
+  .board-stack .board-wrap{width:100%;aspect-ratio:1/1}
+  .board-column{justify-content:center}
+}
+@supports not (height:100dvh){
+  @media (max-width:1000px){.board-stack{width:min(100%,calc(100vh - var(--chrome-h)))}}
+}
+@media (max-width:1000px) and (max-height:620px){.board-column{position:static}}
+@media (orientation:landscape) and (max-height:560px){
+  .two-col{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:.75rem;align-items:start}
+  .board-column{position:sticky;top:.25rem;width:fit-content;justify-content:flex-start}
+  .board-stack{width:min(100%,calc(100dvh - var(--chrome-h) - 1rem),calc(100dvh - 7rem));flex:0 1 auto;min-width:0}
+  .two-col>.panel{max-height:calc(100dvh - 1rem);overflow-y:auto}
+}
+@media (min-width:1001px) and (max-height:800px){
+  .page-heading{display:none}
+  .board-column{justify-content:flex-start}
+  .board-stack{width:min(100%,calc(100dvh - 13rem));flex:0 1 auto;min-width:0}
+}
+html,body{overflow-x:hidden}

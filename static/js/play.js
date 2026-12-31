@@ -17,6 +17,15 @@ try { worker = new Worker(new URL('./ai-worker.js', import.meta.url), { type: 'm
 const board = new ChessBoard($('board'), { game, onAttempt });
 $('board').classList.remove('loading-skeleton');
 
+const setChrome = () => {
+  const h = document.querySelector('.site-header')?.offsetHeight || 0;
+  const bars = [...document.querySelectorAll('.player-bar')].reduce((a, el) => a + el.offsetHeight, 0);
+  document.documentElement.style.setProperty('--chrome-h', `${h + bars + 24}px`);
+};
+setChrome();
+addEventListener('resize', setChrome);
+addEventListener('orientationchange', setChrome);
+
 function newGame() {
   level = Number(document.querySelector('input[name="level"]:checked')?.value || 2);
   const c = chosenColor;
